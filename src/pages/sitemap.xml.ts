@@ -5,6 +5,7 @@ import { services } from "../data/site";
 const staticPages: { path: string; priority: string; changefreq: string }[] = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   ...services.map((service) => ({ path: service.path, priority: "0.9", changefreq: "monthly" })),
+  { path: "/conference/", priority: "0.85", changefreq: "monthly" },
   { path: "/cases/", priority: "0.8", changefreq: "monthly" },
   { path: "/reviews/", priority: "0.75", changefreq: "monthly" },
   { path: "/about/", priority: "0.75", changefreq: "monthly" },

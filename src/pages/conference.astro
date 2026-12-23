@@ -1,0 +1,328 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import CasesGrid from "../components/CasesGrid.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { conferenceFaq } from "../data/faq";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/corporate-speaker.jpg";
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/conference/#faq`,
+  mainEntity: conferenceFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${site.url}/conference/#service`,
+  name: "Ведущий и модератор конференций, форумов",
+  serviceType: "Ведение и модерация конференций",
+  description: "Ведущий и модератор конференций, форумов, панельных дискуссий, церемоний открытия и награждения. Подготовка спикеров, регламент, работа с залом, деловая часть и вечер.",
+  provider: { "@id": `${site.url}/#person` },
+  areaServed: ["Москва", "Обнинск", "Калужская область", "Россия"],
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "RUB",
+    priceSpecification: { "@type": "PriceSpecification", minPrice: "10000", priceCurrency: "RUB" },
+    url: `${site.url}/conference/`,
+  },
+};
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Конференции и форумы", item: `${site.url}/conference/` },
+  ],
+};
+const title = "Ведущий и модератор конференций в Москве — Никита Умников";
+const description =
+  "Ведущий и модератор конференций, форумов и панельных дискуссий. Держу регламент, работаю со спикерами и вовлекаю зал. Ориентир — от 10 000 ₽.";
+
+const process = [
+  {
+    number: "01",
+    title: "Бриф и цель",
+    text: "Обсуждаем задачу события, аудиторию, ключевые сообщения и роль ведущего или модератора. Что зал должен понять и почувствовать?",
+  },
+  {
+    number: "02",
+    title: "Структура и регламент",
+    text: "Собираем логику блоков, список спикеров, тайминг и вопросы для дискуссии. Убираем лишнее, чтобы у сильных мыслей было время.",
+  },
+  {
+    number: "03",
+    title: "Подготовка спикеров",
+    text: "Сверяем тезисы, длительность, порядок выходов и формулировки. При необходимости проводим отдельную репетицию или созвон.",
+  },
+  {
+    number: "04",
+    title: "День события",
+    text: "Держу сцену, регламент и контакт с залом. Вы отвечаете за смысл и гостей, а не за то, чтобы сигналить спикеру секундомером.",
+  },
+];
+---
+<BaseLayout title={title} description={description} ogImage="/og/business.jpg" schema={[serviceSchema, faqSchema, breadcrumbsSchema]}>
+  <section class="page-hero page-hero--dark">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Конференции и форумы" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Конференции · форумы · деловые события</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s; font-size: clamp(2.85rem, 5.15vw, 5.6rem);">
+            Ведущий и модератор конференций, <span class="serif">который держит смысл и тайминг.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Форум, конференция, стратегическая сессия или панельная дискуссия. Помогаю спикерам звучать, аудитории — включаться, а программе — идти по регламенту без скучных пауз.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--gold" href="#booking" data-goal="cta_hero_conference">Обсудить конференцию</a>
+            <a class="btn btn--ghost-light" href="/docs/nikita-umnikov-presentation.pdf" download data-goal="presentation_download">Скачать презентацию <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Конференции, форумы, панельные дискуссии</li>
+            <li>Подготовка спикеров и регламент</li>
+            <li>Москва · Обнинск · выезд по России</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников с микрофоном и планшетом ведёт деловую сцену конференции"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>50+</strong>
+            <span>компаний-клиентов: от локального бизнеса до федеральных брендов</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Смысл · регламент · контакт с залом</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="quote-band__text">Не просто провести.<br /><em>Помочь услышать.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Деловая аудитория</p>
+        <h2 class="intro-title">Смысл важнее<br /><span class="serif">пафоса.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .08s">
+        <p>Хорошая конференция — это не череда докладов и не громкий голос в микрофон. Это ясная мысль, точный ритм и люди в зале, которые понимают, зачем пришли. <strong>Ведущий здесь — связка между содержанием и аудиторией.</strong></p>
+        <p>Я помогаю убрать лишние паузы, представить эксперта так, чтобы его стали слушать, и удержать внимание после третьего доклада. Официальная часть может быть строгой, но не обязана быть скучной.</p>
+        <ul class="check-grid">
+          <li>Регламент и тайминг без напряжения</li>
+          <li>Вопросы из зала и работа с возражениями</li>
+          <li>Подготовка спикеров и связок</li>
+          <li>Энергия после обеда и в финале дня</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Роль на событии</p>
+          <h2 class="section-head__title">Кого позвать:<br /><span class="serif">ведущего или модератора?</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Роли разные — и это хорошо. На большом событии их можно совместить или разделить между двумя специалистами.</p>
+        </div>
+      </div>
+      <div class="bento conference-compare">
+        <article class="info-card info-card--half info-card--dark" data-reveal>
+          <span class="info-card__num">Ведущий</span>
+          <h3 class="info-card__title">Держит сцену и атмосферу</h3>
+          <p class="info-card__text">Открывает и закрывает блоки, представляет спикеров, связывает официальную часть с вечером и следит за настроением зала.</p>
+          <ul class="check-grid">
+            <li>Церемония открытия и награждения</li>
+            <li>Представление спикеров и компаний</li>
+            <li>Гости, аплодисменты, живой контакт</li>
+            <li>Связка деловой и неформальной программы</li>
+          </ul>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal style="--delay: .06s">
+          <span class="info-card__num">Модератор</span>
+          <h3 class="info-card__title">Управляет содержанием дискуссии</h3>
+          <p class="info-card__text">Формулирует вопросы экспертам, удерживает фокус на цели сессии, распределяет время и помогает залу увидеть главные выводы.</p>
+          <ul class="check-grid">
+            <li>Панельные дискуссии и круглые столы</li>
+            <li>Стратегические сессии и обсуждения</li>
+            <li>Вопросы экспертам и разбор кейсов</li>
+            <li>Итоги и ключевые договорённости</li>
+          </ul>
+        </article>
+      </div>
+      <p class="conference-note" data-reveal>
+        Хотите разобраться в разнице ролей подробнее? <a class="link-arrow" href="/blog/moderator-konferentsii/">Читать статью: кто такой модератор конференции</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Форматы</p>
+          <h2 class="section-head__title">От пленарной части<br /><span class="serif">до вечера для команды.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Под каждый формат — своя драматургия. Один сценарий для открытия, другой — для панели, третий — для неформальной части.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--wide info-card--dark" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Конференция и форум</h3>
+          <p class="info-card__text">Представляю спикеров, держу регламент, помогаю аудитории задавать вопросы и связываю блоки в единую историю. Слежу, чтобы деловая часть не превратилась в марафон зачитывания слайдов.</p>
+        </article>
+        <article class="info-card" data-reveal style="--delay: .04s">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Панельная дискуссия</h3>
+          <p class="info-card__text">Модерирую разговор экспертов: готовлю вопросы, помогаю услышать разные позиции, удерживаю фокус и не даю дискуссии уйти в сторону от задачи зала.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal>
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Открытие и награждение</h3>
+          <p class="info-card__text">Официальная часть с точной очерёдностью: представить, назвать каждого по имени, создать ощущение признания — и не затянуть паузы.</p>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal style="--delay: .05s">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">Деловая часть + вечер</h3>
+          <p class="info-card__text">После насыщенной программы — живой вечер для команды и партнёров. Официальная часть заканчивается, энергия остаётся.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory-warm">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Кейсы из практики</p>
+          <h2 class="section-head__title">Опыт деловых<br /><span class="serif">и официальных событий.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Реальные задачи: открытие турнира, B2B-выставка, юбилей компании. Для конференции соберём программу под вашу аудиторию и цель.</p>
+        </div>
+      </div>
+      <CasesGrid limit={3} />
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Как мы работаем</p>
+          <h2 class="section-head__title">Спокойная подготовка —<br /><span class="serif">сильная сцена.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Четыре этапа от первого брифа до финального слова. Вы всегда знаете, что происходит и кто за что отвечает.</p>
+        </div>
+      </div>
+      <div class="process-grid">
+        {process.map((step, index) => (
+          <article class="process-step" data-reveal style={`--delay: ${index * 0.06}s`}>
+            <span class="process-step__num" aria-hidden="true">{step.number}</span>
+            <h3 class="process-step__title">{step.title}</h3>
+            <p class="process-step__text">{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__copy" data-reveal>
+        <p class="eyebrow">Полезно знать</p>
+        <h2 class="split__title">Что ещё учесть<br /><span class="serif">при выборе спикера и формата.</span></h2>
+        <div class="split__text">
+          <p>На итоговое впечатление влияют не только имена экспертов, но и то, как устроен день: длительность блоков, перерывы, вопросы из зала, логика переходов и финал.</p>
+          <p>На брифе разберём программу и подскажем, где ведущий усилит событие, а где достаточно одного модератора. Если тема сложная или чувствительная, отдельно обсудим формулировки и границы дискуссии.</p>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--solid" href="/blog/moderator-konferentsii/">Кто такой модератор конференции</a>
+          <a class="btn btn--ghost" href="/business/">Корпоративы и деловые вечера</a>
+        </div>
+      </div>
+      <div class="split__visual" data-reveal style="--delay: .08s">
+        <div class="split__image" style="border-radius: 30px 160px 30px 30px;">
+          <Picture
+            src={heroImg}
+            alt="Никита Умников выступает на сцене делового мероприятия"
+            formats={["webp"]}
+            widths={[480, 720, 960, 1200]}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            quality={83}
+            loading="lazy"
+          />
+        </div>
+        <div class="split__caption">Работаю и на сцене, и в зале: важно не только сказать, но и услышать обратную связь.</div>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={conferenceFaq}
+    eyebrow="О конференциях и форумах"
+    title="Что важно знать <span class='serif'>до брифа.</span>"
+    lead="Роль, подготовка спикеров, регламент, документы и стоимость. Если вашего вопроса нет — задайте его в форме ниже."
+  />
+
+  <BookingSection
+    defaultEvent="Конференция / форум"
+    pageLabel="Конференции и форумы"
+    eyebrow="Обсудить событие"
+    title="Обсудим <em>вашу</em> конференцию?"
+    lead="Расскажите о задаче, дате, площадке и количестве спикеров. Я проверю календарь и предложу формат: ведущий, модератор или совмещение ролей."
+  />
+</BaseLayout>
+
+<style>
+  .conference-compare .check-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .conference-compare .check-grid li {
+    color: rgba(251, 248, 241, 0.84);
+  }
+  .conference-compare .info-card--gold .check-grid li {
+    color: var(--ink-deep);
+  }
+  .conference-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .conference-note .link-arrow {
+    margin-top: 0;
+  }
+</style>

@@ -5,7 +5,11 @@ import { services, site } from "../data/site";
 const path = Astro.url.pathname;
 const isPolicy = path.startsWith("/pdd") || path.startsWith("/404");
 const bookingHref = isPolicy ? "/#booking" : "#booking";
-const isService = services.some((service) => path === service.path || path === service.path.slice(0, -1));
+const extraFormats = [{ href: "/conference/", label: "Конференции и форумы", number: "05" }];
+const isService =
+  services.some((service) => path === service.path || path === service.path.slice(0, -1)) ||
+  path === "/conference" ||
+  path === "/conference/";
 const mainLinks = [
   { href: "/cases/", label: "Кейсы" },
   { href: "/reviews/", label: "Отзывы" },
@@ -35,6 +39,12 @@ const isCurrent = (href: string) => path === href || path === href.slice(0, -1);
             <a href={service.path} aria-current={isCurrent(service.path) ? "page" : undefined}>
               {service.navLabel}
               <small>{service.number}</small>
+            </a>
+          ))}
+          {extraFormats.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+              <small>{item.number}</small>
             </a>
           ))}
         </div>
@@ -77,10 +87,16 @@ const isCurrent = (href: string) => path === href || path === href.slice(0, -1);
         <small>{service.number}</small>
       </a>
     ))}
+    {extraFormats.map((item) => (
+      <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+        {item.label}
+        <small>{item.number}</small>
+      </a>
+    ))}
     {mainLinks.map((link, index) => (
       <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
         {link.label}
-        <small>{String(index + 5).padStart(2, "0")}</small>
+        <small>{String(index + 5 + extraFormats.length).padStart(2, "0")}</small>
       </a>
     ))}
   </nav>
