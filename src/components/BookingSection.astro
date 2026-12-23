@@ -27,36 +27,24 @@ const eventOptions = [
 ];
 const currentYear = new Date().getFullYear();
 ---
-<section class="section booking" id="booking" aria-labelledby="booking-title">
-  <div class="container booking__grid">
-    <div class="booking__copy" data-reveal>
+<dialog class="booking-dialog" id="booking" aria-labelledby="booking-title" data-booking>
+  <div class="booking-dialog__surface">
+    <button class="booking-dialog__close" type="button" aria-label="Закрыть форму бронирования" data-booking-close>
+      <span aria-hidden="true">×</span>
+    </button>
+    <div class="booking-dialog__scroll">
+      <div class="booking-dialog__intro" data-booking-head>
       <p class="eyebrow">{eyebrow}</p>
-      <h2 class="booking__title" id="booking-title" set:html={title} />
-      <p class="booking__lead">{lead}</p>
-
-      <div class="booking__contacts">
-        <a class="booking__phone" href={site.phoneHref} data-goal="phone_click">
-          <span>
-            <small>Позвонить или написать</small>
-            {site.phone}
-          </span>
-        </a>
-        <div class="booking__messengers">
-          <a class="contact-pill" href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Telegram</a>
-          <a class="contact-pill" href={site.max} target="_blank" rel="noopener noreferrer" data-goal="max_click">MAX</a>
-          <a class="contact-pill" href={site.vk} target="_blank" rel="noopener noreferrer" data-goal="vk_click">ВКонтакте</a>
-        </div>
+      <h2 class="booking-dialog__title" id="booking-title" set:html={title} />
+      <p class="booking-dialog__lead">{lead}</p>
       </div>
-      <p class="booking__note">Отвечаю лично. Заявка с сайта ни к чему не обязывает: сначала проверяем дату и обсуждаем задачу.</p>
-    </div>
 
-    <div class="booking-card" data-booking data-reveal>
+    <div class="booking-card booking-dialog__card">
       <div class="booking-card__head" data-booking-head>
         <p class="booking-card__eyebrow">
-          <span>Проверить дату</span>
+          <span>Заполните за минуту</span>
           <span class="booking-card__count" data-booking-count>01 / 02</span>
         </p>
-        <h3 class="booking-card__title">Свободен ли ваш день?</h3>
         <div class="booking-progress" aria-hidden="true">
           <span class="is-active" data-progress="1"></span>
           <span data-progress="2"></span>
@@ -163,8 +151,9 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
     </div>
+    </div>
   </div>
-</section>
+</dialog>
 
 <script>
   const optionsMap: Record<string, string> = {
@@ -183,7 +172,7 @@ const currentYear = new Date().getFullYear();
     const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
     const progress = Array.from(root.querySelectorAll<HTMLElement>("[data-progress]"));
     const count = root.querySelector<HTMLElement>("[data-booking-count]");
-    const head = root.querySelector<HTMLElement>("[data-booking-head]");
+    const heads = Array.from(root.querySelectorAll<HTMLElement>("[data-booking-head]"));
     const eventError = root.querySelector<HTMLElement>("[data-event-error]");
     const dateInput = root.querySelector<HTMLInputElement>("[data-booking-date]");
     const dateValue = root.querySelector<HTMLInputElement>("[data-date-value]");
@@ -306,7 +295,7 @@ const currentYear = new Date().getFullYear();
       closeCaptcha();
       track("form_submit");
       form.hidden = true;
-      if (head) head.hidden = true;
+      heads.forEach((item) => { item.hidden = true; });
       success.hidden = false;
       const firstName = name.trim().split(/\s+/)[0] || "друг";
       const nameEl = success.querySelector<HTMLElement>("[data-success-name]");
@@ -348,7 +337,7 @@ const currentYear = new Date().getFullYear();
       close.textContent = "×";
       close.addEventListener("click", closeCaptcha);
       captchaBox.append(iframe, close);
-      document.body.appendChild(captchaBox);
+      (root.closest("dialog") || document.body).appendChild(captchaBox);
 
       captchaHidden = document.createElement("input");
       captchaHidden.type = "hidden";
@@ -455,7 +444,11 @@ const currentYear = new Date().getFullYear();
       void sendForm();
     });
 
-    reset?.addEventListener("click", () => {
+    const dialog = root instanceof HTMLDialogElement ? root : root.closest<HTMLDialogElement>("dialog.booking-dialog");
+    if (!dialog) return;
+    let lastTrigger: HTMLElement | null = null;
+
+    const resetBooking = () => {
       closeCaptcha();
       form.reset();
       if (commentFull) commentFull.value = "";
@@ -464,10 +457,76 @@ const currentYear = new Date().getFullYear();
       errorBox.hidden = true;
       success.hidden = true;
       form.hidden = false;
-      if (head) head.hidden = false;
+      heads.forEach((item) => { item.hidden = false; });
       setStep(1);
-      root.scrollIntoView({ behavior: "smooth", block: "center" });
-      nameInput.focus({ preventScroll: true });
+      root.querySelector<HTMLElement>(".booking-dialog__scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      const choice = selectedEvent() || form.querySelector<HTMLInputElement>('input[name="Формат мероприятия"]');
+      if (dialog.open) choice?.focus({ preventScroll: true });
+    };
+    reset?.addEventListener("click", resetBooking);
+
+    const focusFirstField = () => {
+      if (!success.hidden) {
+        success.focus({ preventScroll: true });
+        return;
+      }
+      const choice = selectedEvent() || form.querySelector<HTMLInputElement>('input[name="Формат мероприятия"]');
+      choice?.focus({ preventScroll: true });
+    };
+
+    const openBooking = (trigger?: HTMLElement | null) => {
+      if (dialog.open) return;
+      lastTrigger = trigger || null;
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+      document.documentElement.classList.add("is-booking-open");
+      window.requestAnimationFrame(focusFirstField);
+    };
+
+    const closeBooking = () => {
+      if (!dialog.open) return;
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    };
+
+    const triggers = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href="#booking"], a[href="/#booking"]'));
+    triggers.forEach((link) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-controls", "booking");
+    });
+
+    document.addEventListener("click", (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href="#booking"], a[href="/#booking"]');
+      if (!trigger) return;
+      const rawHref = trigger.getAttribute("href");
+      if (rawHref === "/#booking" && window.location.pathname !== "/") return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      openBooking(trigger);
+    });
+
+    dialog.querySelectorAll<HTMLElement>("[data-booking-close]").forEach((button) => {
+      button.addEventListener("click", closeBooking);
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeBooking();
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-booking-open");
+      closeCaptcha();
+      if (!success.hidden) resetBooking();
+      lastTrigger?.focus({ preventScroll: true });
+    });
+
+    if (window.location.hash === "#booking") {
+      openBooking(null);
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#booking") {
+        openBooking(null);
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     });
   });
 </script>

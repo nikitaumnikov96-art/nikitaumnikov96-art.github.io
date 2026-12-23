@@ -59,6 +59,11 @@ body.is-locked {
   overflow: hidden;
 }
 
+html.is-booking-open,
+html.is-booking-open body {
+  overflow: hidden;
+}
+
 img,
 picture,
 svg {
@@ -2307,6 +2312,127 @@ dialog::backdrop {
   display: none !important;
 }
 
+/* Booking pop-up: the only form instance on the page lives here. */
+.booking-dialog {
+  width: min(calc(100vw - 28px), 620px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-deep);
+  font-family: var(--font-body);
+}
+
+.booking-dialog::backdrop {
+  background: rgba(6, 24, 21, 0.64);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.booking-dialog__surface {
+  position: relative;
+  max-height: calc(100svh - 28px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ivory);
+  box-shadow: 0 32px 90px rgba(4, 20, 17, 0.34);
+}
+
+.booking-dialog[open] .booking-dialog__surface {
+  animation: booking-dialog-in 0.22s var(--ease);
+}
+
+.booking-dialog__scroll {
+  max-height: calc(100svh - 28px);
+  padding: clamp(24px, 3.2vw, 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(18, 60, 54, 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+.booking-dialog__intro {
+  padding-right: 46px;
+}
+
+.booking-dialog__intro .eyebrow {
+  margin-bottom: 10px;
+}
+
+.booking-dialog__title {
+  max-width: 17ch;
+  margin-bottom: 11px;
+  color: var(--ink-deep);
+  font-size: clamp(2rem, 3.1vw, 2.75rem);
+  line-height: 0.98;
+  text-transform: none;
+}
+
+.booking-dialog__title em {
+  color: var(--emerald);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+.booking-dialog__lead {
+  max-width: 48ch;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.booking-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(18, 60, 54, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink-deep);
+  font-family: var(--font-body);
+  font-size: 1.45rem;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-dialog__close:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.booking-dialog .booking-card {
+  padding: clamp(20px, 2.5vw, 28px);
+  border: 1px solid rgba(18, 60, 54, 0.1);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: none;
+}
+
+@keyframes booking-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .booking-card__eyebrow {
   display: flex;
   align-items: center;
@@ -4487,6 +4613,46 @@ a.info-card:hover {
 
   .booking-card__title {
     font-size: 2rem;
+  }
+
+  .booking-dialog {
+    width: calc(100vw - 20px);
+    border-radius: 22px;
+  }
+
+  .booking-dialog__surface {
+    max-height: calc(100svh - 20px);
+    border-radius: 22px;
+  }
+
+  .booking-dialog__scroll {
+    max-height: calc(100svh - 20px);
+    padding: 22px 18px;
+  }
+
+  .booking-dialog__close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .booking-dialog__intro {
+    padding-right: 40px;
+  }
+
+  .booking-dialog__title {
+    font-size: clamp(1.8rem, 8.4vw, 2.35rem);
+  }
+
+  .booking-dialog__lead {
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+  }
+
+  .booking-dialog .booking-card {
+    padding: 18px 15px;
+    border-radius: 18px;
   }
 
   .form-grid {

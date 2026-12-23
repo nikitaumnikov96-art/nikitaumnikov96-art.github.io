@@ -58,8 +58,11 @@ check("Галерея: открывается лайтбокс с фото", lig
 await page.locator("#lightbox [data-dialog-close]").click();
 
 // --- Booking form: validation, step transition, payload, success -----------
-await page.locator("#booking").scrollIntoViewIfNeeded();
-await page.waitForTimeout(300);
+await page.locator('a[href="#booking"]').first().click();
+await page.waitForTimeout(350);
+check("Попап брони: открывается по CTA и показывает форму", await page.locator("#booking").evaluate((el) => el instanceof HTMLDialogElement && el.open));
+check("Попап брони: форма одна и находится внутри диалога", await page.locator("form[data-booking-form]").count() === 1 && await page.locator("#booking form[data-booking-form]").count() === 1);
+check("Попап брони: фокус перенесён внутрь формы", await page.evaluate(() => !!document.activeElement?.closest("#booking")));
 await page.locator("[data-booking-next]").click();
 check("Форма: без выбора повода второй шаг не открывается", await page.locator('[data-step="2"]').isHidden());
 check("Форма: показывается понятная ошибка", (await page.locator("[data-event-error]").innerText()).length > 10);
@@ -111,6 +114,8 @@ await page.unroute("https://forms.tildaapi.com/procces/");
 // --- Booking form: network failure → Telegram fallback ----------------------
 const page2 = await desktop.newPage();
 await page2.goto(base + "/wedding/", { waitUntil: "load", timeout: 90000 });
+await page2.locator('a[href="#booking"]').first().click();
+await page2.waitForTimeout(250);
 await page2.locator('input[name="Формат мероприятия"][value="Свадьба"]').check({ force: true });
 await page2.locator("[data-booking-next]").click();
 await page2.locator("#booking-name").fill("Иван Тестов");
@@ -139,7 +144,8 @@ await page3.route("https://forms.tildaapi.com/procces/", async (route) => {
   }
 });
 await page3.goto(base + "/", { waitUntil: "load", timeout: 90000 });
-await page3.locator("#booking").scrollIntoViewIfNeeded();
+await page3.locator('a[href="#booking"]').first().click();
+await page3.waitForTimeout(250);
 await page3.locator('input[name="Формат мероприятия"][value="Юбилей"]').check({ force: true });
 await page3.locator("[data-booking-next]").click();
 await page3.locator("#booking-name").fill("Проверка Капчи");
@@ -150,6 +156,7 @@ await page3.waitForTimeout(300);
 const captchaShown = await page3.locator("#nu-tilda-captcha iframe").isVisible();
 const captchaSrc = await page3.locator("#nu-tilda-captcha iframe").getAttribute("src");
 check("Captcha: при ответе needcaptcha показывается окно проверки", captchaShown && (captchaSrc || "").includes("/procces/captcha/?tildaspec-formid=form2689312801"), captchaSrc || "");
+check("Captcha: окно проверки находится внутри открытого диалога и видно над формой", await page3.locator("#booking #nu-tilda-captcha").count() === 1);
 await page3.evaluate(() => window.dispatchEvent(new MessageEvent("message", { data: "test-captcha-token", origin: "https://forms.tildaapi.com" })));
 await page3.waitForTimeout(600);
 check("Captcha: после решения форма отправляется повторно", await page3.locator("[data-booking-success]").isVisible());
