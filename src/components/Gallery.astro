@@ -1,0 +1,64 @@
+---
+import type { ImageMetadata } from "astro";
+import { Picture, getImage } from "astro:assets";
+
+export interface GalleryItem {
+  src: ImageMetadata;
+  alt: string;
+  span?: "normal" | "wide" | "tall" | "square" | "third" | "six";
+  caption?: string;
+}
+interface Props {
+  items: GalleryItem[];
+}
+const { items } = Astro.props;
+const prepared = await Promise.all(
+  items.map(async (item) => ({
+    ...item,
+    full: (await getImage({ src: item.src, width: 1800, format: "webp", quality: 84 })).src,
+  }))
+);
+const spanClass = (span?: string) => (span && span !== "normal" ? `gallery__item--${span}` : "");
+const sizesFor = (span?: string) => {
+  switch (span) {
+    case "wide":
+      return "(max-width: 800px) 100vw, 66vw";
+    case "square":
+      return "(max-width: 800px) 50vw, 42vw";
+    case "third":
+      return "(max-width: 800px) 50vw, 25vw";
+    case "six":
+      return "(max-width: 800px) 50vw, 50vw";
+    case "tall":
+    case "normal":
+    default:
+      return "(max-width: 800px) 50vw, 33vw";
+  }
+};
+---
+<div class="gallery">
+  {prepared.map((item, index) => (
+    <button
+      class:list={["gallery__item", spanClass(item.span)]}
+      type="button"
+      data-lightbox
+      data-full={item.full}
+      data-alt={item.alt}
+      aria-label={`Открыть фото: ${item.alt}`}
+      data-reveal
+      style={`--delay: ${(index % 4) * 0.05}s`}
+    >
+      <Picture
+        src={item.src}
+        alt={item.alt}
+        formats={["webp"]}
+        widths={[360, 640, 960, 1400]}
+        sizes={sizesFor(item.span)}
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+      {item.caption && <span class="gallery__caption">{item.caption}</span>}
+    </button>
+  ))}
+</div>

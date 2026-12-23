@@ -1,0 +1,325 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LogoMarquee from "../components/LogoMarquee.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import Gallery from "../components/Gallery.astro";
+import VideoFacade from "../components/VideoFacade.astro";
+import { generalFaq } from "../data/faq";
+import { featuredReviews } from "../data/reviews";
+import { principles, services, stats, site } from "../data/site";
+
+import heroImg from "../assets/images/hero-nikita.jpg";
+import approachImg from "../assets/images/bw-portrait.jpg";
+import weddingImg from "../assets/images/wedding-group.jpg";
+import businessImg from "../assets/images/corporate-crowd.jpg";
+import anniversaryImg from "../assets/images/anniversary-cake.jpg";
+import graduationImg from "../assets/images/graduation-guests.jpg";
+import videoPoster from "../assets/images/corporate-crowd.jpg";
+import galleryWeddingCake from "../assets/images/wedding-cake.jpg";
+import galleryStage from "../assets/images/corporate-stage.jpg";
+import galleryCorporateGroup from "../assets/images/corporate-group.jpg";
+import galleryWeddingCelebration from "../assets/images/wedding-celebration.jpg";
+import galleryWeddingGroup from "../assets/images/wedding-group.jpg";
+import galleryPortraitBw from "../assets/images/about-portrait-bw.jpg";
+import galleryForum from "../assets/images/forum-group.jpg";
+import gallerySpeaker from "../assets/images/speaker-suit.jpg";
+import galleryGraduation from "../assets/images/graduation-guests.jpg";
+
+const formatVisuals = {
+  wedding: { image: weddingImg, alt: "Гости и молодожёны танцуют на свадьбе на открытом воздухе", span: "format-card--7 format-card--tall", tag: "Для двоих и близких" },
+  business: { image: businessImg, alt: "Никита Умников с микрофоном среди гостей корпоративного мероприятия", span: "format-card--5 format-card--tall", tag: "Для команд и компаний" },
+  anniversary: { image: anniversaryImg, alt: "Никита Умников с праздничным тортом и шарами на юбилее", span: "format-card--5", tag: "Для семьи и друзей" },
+  graduation: { image: graduationImg, alt: "Выпускницы на праздничном вечере в банкетном зале", span: "format-card--7", tag: "Для нового поколения" },
+} as const;
+
+const galleryItems = [
+  { src: galleryWeddingCake, alt: "Молодожёны и ведущий у свадебного торта на банкете", span: "wide" as const },
+  { src: galleryStage, alt: "Никита Умников со сцены приветствует участников форума «Люди решают»", span: "tall" as const },
+  { src: galleryCorporateGroup, alt: "Гости и команда на корпоративном мероприятии в ресторане", span: "wide" as const },
+  { src: galleryWeddingCelebration, alt: "Молодожёны и гости на свадебной прогулке у воды", span: "tall" as const },
+  { src: galleryWeddingGroup, alt: "Большая компания гостей танцует на поляне во время свадьбы", span: "wide" as const },
+  { src: galleryPortraitBw, alt: "Чёрно-белый портрет ведущего Никиты Умникова в костюме", span: "tall" as const },
+  { src: galleryForum, alt: "Участники городского проекта «Люди решают» делают общее фото", span: "normal" as const },
+  { src: gallerySpeaker, alt: "Никита Умников с микрофоном в светлом костюме на мероприятии", span: "normal" as const },
+  { src: galleryGraduation, alt: "Выпускницы 2024 года в нарядных платьях на праздничном вечере", span: "normal" as const },
+];
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/#faq`,
+  mainEntity: generalFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const title = "Ведущий мероприятий Никита Умников — Москва и Обнинск";
+const description =
+  "Никита Умников — ведущий свадеб, корпоративов, юбилеев и выпускных. Живой юмор без пошлости, авторская программа, 250+ мероприятий с 2014 года.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/default.jpg" schema={faqSchema}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__name" data-reveal>Никита Умников · ведущий мероприятий</p>
+        <h1 class="hero__title" id="hero-title" data-reveal style="--delay: .06s">
+          <span>Ведущий,</span>
+          <span>который</span>
+          <span>собирает</span>
+          <span class="hero__gold">зал.</span>
+        </h1>
+        <p class="hero__lead" data-reveal style="--delay: .12s">
+          Свадьбы, корпоративы, юбилеи и выпускные, после которых гости не смотрят на часы.
+          <strong>Живой юмор, точный тайминг и внимание к каждому</strong> — от первого тоста до финального танца.
+        </p>
+        <div class="hero__actions" data-reveal style="--delay: .18s">
+          <a class="btn btn--solid" href="#booking" data-goal="cta_hero">Проверить свободную дату</a>
+          <a
+            class="btn btn--ghost"
+            href="https://vkvideo.ru/video33380173_456239740"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-video-open
+            data-video-src="https://vk.com/video_ext.php?oid=33380173&id=456239740&hd=2&autoplay=1"
+          >
+            Смотреть шоурил
+            <span class="btn__play" aria-hidden="true">▶</span>
+          </a>
+        </div>
+        <div class="hero__proof" data-reveal style="--delay: .24s">
+          {stats.map((stat) => (
+            <div class="hero__proof-item">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero__visual" data-reveal style="--delay: .13s">
+        <div class="hero__frame" aria-hidden="true"></div>
+        <div class="hero__photo">
+          <Picture
+            src={heroImg}
+            alt="Ведущий Никита Умников в чёрном смокинге на мероприятии в Pine River"
+            formats={["webp"]}
+            widths={[420, 640, 860, 1100]}
+            sizes="(max-width: 800px) 82vw, (max-width: 1020px) 38vw, 460px"
+            quality={85}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__seal" aria-hidden="true">
+          <svg viewBox="0 0 160 160" role="presentation">
+            <circle cx="80" cy="80" r="80" fill="#c6a15b"></circle>
+            <defs>
+              <path id="hero-seal-path" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"></path>
+            </defs>
+            <text>
+              <textPath href="#hero-seal-path" startOffset="0" textLength="334" lengthAdjust="spacing">ЖИВОЙ ЮМОР • БЕЗ ПОШЛОСТИ •</textPath>
+            </text>
+            <text x="80" y="94" class="hero__seal-star" text-anchor="middle">✦</text>
+          </svg>
+        </div>
+        <span class="hero__vertical" aria-hidden="true">Москва · Обнинск · Россия</span>
+      </div>
+    </div>
+  </section>
+
+  <LogoMarquee />
+
+  <section class="section" id="formats" aria-labelledby="formats-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Форматы</p>
+          <h2 class="section-head__title" id="formats-title">
+            Один ведущий.<br /><span class="serif">Четыре разных вечера.</span>
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .08s">
+          <p class="section-lead">
+            Не «универсальная программа» для всех. Каждый формат — свой ритм, свои люди и своя точка эмоционального пика.
+          </p>
+          <a class="link-arrow" href="/prices/">Стоимость и условия</a>
+        </div>
+      </div>
+
+      <div class="formats-grid">
+        {services.map((service, index) => {
+          const visual = formatVisuals[service.key];
+          return (
+            <a
+              class:list={["format-card", visual.span]}
+              href={service.path}
+              data-reveal
+              style={`--delay: ${index * 0.06}s`}
+              aria-label={`${service.title}: подробнее о формате`}
+            >
+              <span class="format-card__media">
+                <Picture
+                  src={visual.image}
+                  alt=""
+                  formats={["webp"]}
+                  widths={[520, 760, 1040, 1400]}
+                  sizes="(max-width: 800px) 100vw, 55vw"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="format-card__top">
+                <span>{visual.tag}</span>
+                <span class="format-card__num">{service.number}</span>
+              </span>
+              <span class="format-card__title">{service.title}</span>
+              <span class="format-card__desc">{service.description}</span>
+              <span class="format-card__link">Подробнее о формате</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory-warm approach" id="approach" aria-labelledby="approach-title">
+    <div class="container approach__grid">
+      <div class="approach__visual" data-reveal>
+        <div class="approach__portrait">
+          <Picture
+            src={approachImg}
+            alt="Чёрно-белый портрет Никиты Умникова в костюме"
+            formats={["webp"]}
+            widths={[380, 560, 760, 960]}
+            sizes="(max-width: 800px) 76vw, 34vw"
+            quality={84}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="approach__quote">
+          <p>Гости не должны переживать программу. Они должны проживать вечер.</p>
+          <span>Никита Умников</span>
+        </div>
+      </div>
+
+      <div class="approach__copy">
+        <p class="eyebrow" data-reveal>Подход</p>
+        <h2 class="approach__title" id="approach-title" data-reveal style="--delay: .05s">
+          Не тамада.<br /><span class="serif">Режиссёр настроения.</span>
+        </h2>
+        <p class="approach__intro" data-reveal style="--delay: .1s">
+          Я не выхожу на сцену с заготовленными шутками. Я читаю зал, держу темп и помогаю людям раскрыться — без неловкости и давления. Поэтому каждый вечер получается разным.
+        </p>
+        <div>
+          {principles.map((principle, index) => (
+            <article class="principle" data-reveal style={`--delay: ${index * 0.07}s`}>
+              <span class="principle__num" aria-hidden="true">{principle.number}</span>
+              <div>
+                <h3 class="principle__title">{principle.title}</h3>
+                <p class="principle__text">{principle.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div style="margin-top: 28px;" data-reveal>
+          <a class="link-arrow" href="/about/">Познакомиться поближе</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="showreel" aria-labelledby="showreel-title">
+    <div class="container">
+      <div class="showreel__head">
+        <div data-reveal>
+          <p class="eyebrow">Шоурил</p>
+          <h2 class="showreel__title" id="showreel-title">
+            Сначала посмотрите.<br /><span class="serif">Потом решим.</span>
+          </h2>
+        </div>
+        <div class="showreel__aside" data-reveal style="--delay: .08s">
+          <p>Две минуты живых эмоций вместо долгих описаний. Звук включить обязательно.</p>
+          <a class="link-arrow" href="#booking">Обсудить свой вечер</a>
+        </div>
+      </div>
+      <div data-reveal style="--delay: .1s">
+        <VideoFacade
+          image={videoPoster}
+          alt="Никита Умников с микрофоном среди гостей на вечернем мероприятии"
+          kicker="Свадьбы · корпоративы · юбилеи · выпускные"
+          title="Шоурил — Никита Умников"
+          duration="2 минуты"
+          videoSrc="https://vk.com/video_ext.php?oid=33380173&id=456239740&hd=2&autoplay=1"
+          videoHref="https://vkvideo.ru/video33380173_456239740"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Жизнь ведущего</p>
+          <h2 class="section-head__title" id="gallery-title">
+            Между тостами<br /><span class="serif">и большими сценами.</span>
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .08s">
+          <p class="section-lead">Свадебные банкеты, деловые форумы, выставки, выпускные. Нажмите на фото, чтобы рассмотреть.</p>
+          <a class="link-arrow" href="/reviews/">Что говорят гости</a>
+        </div>
+      </div>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section section--sage" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Отзывы</p>
+          <h2 class="section-head__title" id="reviews-title">
+            Гости скажут<br /><span class="serif">лучше меня.</span>
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .08s">
+          <p class="section-lead">Настоящие слова людей, для которых я вёл свадьбы, юбилеи, выпускные и корпоративы.</p>
+          <a class="link-arrow" href="/reviews/">Все отзывы</a>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={featuredReviews} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Как мы работаем</p>
+          <h2 class="section-head__title" id="process-title">
+            От знакомства<br /><span class="serif">до «как же было круто».</span>
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .08s">
+          <p class="section-lead">Четыре спокойных шага. Вы всегда знаете, что происходит и что будет дальше.</p>
+        </div>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <Faq items={generalFaq} />
+
+  <BookingSection defaultEvent="" pageLabel="Главная" />
+</BaseLayout>

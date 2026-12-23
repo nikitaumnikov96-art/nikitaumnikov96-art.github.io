@@ -1,0 +1,22 @@
+{
+  "name": "Никита Умников — ведущий мероприятий",
+  "short_name": "Никита Умников",
+  "description": "Свадьбы, корпоративы, юбилеи и выпускные. Москва, Обнинск и вся Россия.",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#123c36",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+---
+import Logo from "./Logo.astro";
+import { services, site } from "../data/site";
+
+const path = Astro.url.pathname;
+const isPolicy = path.startsWith("/pdd") || path.startsWith("/404");
+const bookingHref = isPolicy ? "/#booking" : "#booking";
+const isService = services.some((service) => path === service.path || path === service.path.slice(0, -1));
+const mainLinks = [
+  { href: "/cases/", label: "Кейсы" },
+  { href: "/reviews/", label: "Отзывы" },
+  { href: "/about/", label: "Обо мне" },
+  { href: "/prices/", label: "Цены" },
+  { href: "/blog/", label: "Блог" },
+];
+const isCurrent = (href: string) => path === href || path === href.slice(0, -1);
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo />
+
+    <nav class="site-nav" aria-label="Основная навигация">
+      <div class="site-nav__item">
+        <a
+          class="site-nav__link"
+          href="/wedding/"
+          aria-haspopup="true"
+          aria-current={isService ? "page" : undefined}
+        >
+          Форматы
+          <span class="site-nav__chevron" aria-hidden="true"></span>
+        </a>
+        <div class="site-nav__dropdown" role="group" aria-label="Форматы мероприятий">
+          {services.map((service) => (
+            <a href={service.path} aria-current={isCurrent(service.path) ? "page" : undefined}>
+              {service.navLabel}
+              <small>{service.number}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+      {mainLinks.map((link) => (
+        <div class="site-nav__item">
+          <a
+            class="site-nav__link"
+            href={link.href}
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        </div>
+      ))}
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={site.phoneHref} data-goal="phone_click">
+        <small>Отвечаю лично</small>
+        {site.phone}
+      </a>
+      <a class="btn btn--solid" href={bookingHref} data-goal="cta_header">Свободная дата</a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <div class="mobile-menu__top">
+    <Logo />
+    <button class="menu-close" type="button" aria-label="Закрыть меню" data-menu-close>×</button>
+  </div>
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    {services.map((service) => (
+      <a href={service.path} aria-current={isCurrent(service.path) ? "page" : undefined}>
+        {service.navLabel}
+        <small>{service.number}</small>
+      </a>
+    ))}
+    {mainLinks.map((link, index) => (
+      <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+        {link.label}
+        <small>{String(index + 5).padStart(2, "0")}</small>
+      </a>
+    ))}
+  </nav>
+  <div class="mobile-menu__footer">
+    <a class="mobile-menu__phone" href={site.phoneHref} data-goal="phone_click">{site.phone}</a>
+    <a class="btn btn--gold" href={bookingHref} data-menu-link>Проверить дату</a>
+    <a class="btn btn--ghost-light" href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Telegram</a>
+  </div>
+</div>

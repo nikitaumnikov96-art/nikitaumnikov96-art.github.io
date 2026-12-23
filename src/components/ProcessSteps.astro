@@ -1,0 +1,12 @@
+---
+import { process } from "../data/site";
+---
+<div class="process-grid">
+  {process.map((step, index) => (
+    <article class="process-step" data-reveal style={`--delay: ${index * 0.06}s`}>
+      <span class="process-step__num" aria-hidden="true">{step.number}</span>
+      <h3 class="process-step__title">{step.title}</h3>
+      <p class="process-step__text">{step.text}</p>
+    </article>
+  ))}
+</div>

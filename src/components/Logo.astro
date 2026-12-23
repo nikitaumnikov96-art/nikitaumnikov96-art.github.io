@@ -1,0 +1,13 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "Никита Умников — на главную" } = Astro.props;
+---
+<a class="logo" href="/" aria-label={label}>
+  <span class="logo__mark" aria-hidden="true">NU</span>
+  <span class="logo__text">
+    Никита Умников
+    <small>ведущий мероприятий</small>
+  </span>
+</a>

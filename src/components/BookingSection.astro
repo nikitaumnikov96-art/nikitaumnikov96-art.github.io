@@ -1,0 +1,400 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  defaultEvent?: string;
+  pageLabel?: string;
+  title?: string;
+  eyebrow?: string;
+  lead?: string;
+}
+
+const {
+  defaultEvent = "",
+  pageLabel = "Главная",
+  title = "Обсудим <em>ваш</em> вечер?",
+  eyebrow = "Бронирование",
+  lead = "Расскажите о поводе и дате — я проверю календарь, задам пару вопросов и предложу формат. Без навязчивых звонков и автоматических рассылок.",
+} = Astro.props;
+
+const eventOptions = [
+  { label: "Свадьба", value: "Свадьба" },
+  { label: "Корпоратив", value: "Корпоративное мероприятие" },
+  { label: "Юбилей", value: "Юбилей" },
+  { label: "Выпускной", value: "Выпускной" },
+  { label: "Другое", value: "Другое" },
+];
+const currentYear = new Date().getFullYear();
+---
+<section class="section booking" id="booking" aria-labelledby="booking-title">
+  <div class="container booking__grid">
+    <div class="booking__copy" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="booking__title" id="booking-title" set:html={title} />
+      <p class="booking__lead">{lead}</p>
+
+      <div class="booking__contacts">
+        <a class="booking__phone" href={site.phoneHref} data-goal="phone_click">
+          <span>
+            <small>Позвонить или написать</small>
+            {site.phone}
+          </span>
+        </a>
+        <div class="booking__messengers">
+          <a class="contact-pill" href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Telegram</a>
+          <a class="contact-pill" href={site.max} target="_blank" rel="noopener noreferrer" data-goal="max_click">MAX</a>
+          <a class="contact-pill" href={site.vk} target="_blank" rel="noopener noreferrer" data-goal="vk_click">ВКонтакте</a>
+        </div>
+      </div>
+      <p class="booking__note">Отвечаю лично. Заявка с сайта ни к чему не обязывает: сначала проверяем дату и обсуждаем задачу.</p>
+    </div>
+
+    <div class="booking-card" data-booking data-reveal>
+      <div class="booking-card__head" data-booking-head>
+        <p class="booking-card__eyebrow">
+          <span>Проверить дату</span>
+          <span class="booking-card__count" data-booking-count>01 / 02</span>
+        </p>
+        <h3 class="booking-card__title">Свободен ли ваш день?</h3>
+        <div class="booking-progress" aria-hidden="true">
+          <span class="is-active" data-progress="1"></span>
+          <span data-progress="2"></span>
+        </div>
+      </div>
+
+      <form class="booking-form" data-booking-form novalidate>
+        <input type="hidden" name="formservices[]" value="e762e54037f909582fdaafc1da4a67f1" />
+        <input type="hidden" name="formservices[]" value="faaf8d2c2b65a7b65254fc0cd8349f25" />
+        <input type="hidden" name="tildaspec-formid" value="form2689312801" />
+        <input type="hidden" name="tildaspec-formskey" value="f54d5328ec211751a92ee44713274727" />
+        <input type="hidden" name="tildaspec-projectid" value="13274727" />
+        <input type="hidden" name="tildaspec-pageid" value="73209299" />
+        <input type="hidden" name="tildaspec-formname" value={`Сайт · ${pageLabel}`} />
+        <input type="hidden" name="tildaspec-version-lib" value="site-2.0" />
+        <input type="hidden" name="tildaspec-lang" value="ru" />
+        <input type="hidden" name="tildaspec-referer" value="" data-tilda-referer />
+        <input type="hidden" name="tildaspec-cookie" value="" data-tilda-cookie />
+        <input type="hidden" name="form-spec-comments" value="Its good" />
+        <input type="hidden" name="Date" value="" data-date-value />
+        <input type="hidden" name="Комментарий" value="" data-comment-full />
+        <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-step" data-step="1">
+          <fieldset class="event-options" aria-describedby="event-error">
+            <legend>Какой повод? <span>выберите один</span></legend>
+            {eventOptions.map((option) => (
+              <label class="event-chip">
+                <input type="radio" name="Формат мероприятия" value={option.value} checked={defaultEvent === option.value} required />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p class="field__error" id="event-error" data-event-error role="alert"></p>
+
+          <div class="form-grid" style="margin-top: 19px;">
+            <div class="field">
+              <label for="booking-date">Дата мероприятия <span>если уже выбрали</span></label>
+              <input type="date" id="booking-date" data-booking-date min={`${currentYear}-01-01`} />
+            </div>
+            <div class="field">
+              <label for="booking-city">Город или площадка <span>необязательно</span></label>
+              <input type="text" id="booking-city" data-booking-city placeholder="Москва, Обнинск, загород…" autocomplete="address-level2" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--solid" type="button" data-booking-next>Далее <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-hint">Шаг 1 из 2. Дату можно уточнить позже — главное, расскажите о поводе.</p>
+        </div>
+
+        <div class="form-step" data-step="2" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="booking-name">Ваше имя</label>
+              <input type="text" id="booking-name" name="Name" placeholder="Как к вам обращаться" autocomplete="name" required minlength="2" maxlength="60" />
+            </div>
+            <div class="field">
+              <label for="booking-phone">Телефон</label>
+              <input type="tel" id="booking-phone" name="Phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required />
+            </div>
+            <div class="field">
+              <label for="booking-contact">Как удобнее связаться?</label>
+              <select id="booking-contact" data-booking-contact>
+                <option value="">Выберите способ</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Звонок">Звонок</option>
+                <option value="MAX">MAX</option>
+                <option value="WhatsApp">WhatsApp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="booking-comment">Пара слов о событии</label>
+              <input type="text" id="booking-comment" data-booking-comment placeholder="Гостей, формат, пожелания" maxlength="300" />
+            </div>
+            <div class="field field--full">
+              <label class="form-consent" for="booking-consent">
+                <input type="checkbox" id="booking-consent" name="Согласие" value="Да" required />
+                <span>Соглашаюсь с <a href="/pdd/">политикой обработки персональных данных</a> и даю согласие на обработку данных для ответа на заявку.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--ghost form-back" type="button" aria-label="Вернуться к первому шагу" data-booking-back>←</button>
+            <button class="btn btn--gold" type="submit" data-booking-submit>Отправить заявку <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-hint">Шаг 2 из 2. Отправляя заявку, вы просто запрашиваете информацию — бронирование начинается только после согласования условий.</p>
+        </div>
+
+        <div class="form-error" data-form-error role="alert" hidden>
+          Не получилось отправить автоматически. <a href={site.telegram} target="_blank" rel="noopener noreferrer" data-telegram-fallback>Напишите в Telegram</a> — сообщение уже будет подготовлено. Или позвоните: <a href={site.phoneHref}>{site.phone}</a>.
+        </div>
+      </form>
+
+      <div class="form-success" data-booking-success role="status" tabindex="-1" hidden>
+        <div class="form-success__icon" aria-hidden="true">✓</div>
+        <h3 class="form-success__title">Заявка<br />отправлена</h3>
+        <p>Спасибо, <strong data-success-name>друг</strong>! Я свяжусь с вами удобным способом — обычно это занимает не больше одного рабочего дня. А пока можно посмотреть <a href="/cases/" style="text-decoration: underline; text-underline-offset: 3px;">кейсы</a> или <a href="/reviews/" style="text-decoration: underline; text-underline-offset: 3px;">отзывы</a>.</p>
+        <a class="btn btn--solid" href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Написать в Telegram</a>
+        <div style="margin-top: 17px;">
+          <button class="link-arrow" type="button" data-booking-reset style="background: none; border-top: 0; border-right: 0; border-left: 0;">Отправить ещё одну заявку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const optionsMap: Record<string, string> = {
+    "Свадьба": "Свадьба",
+    "Корпоративное мероприятие": "Корпоративное мероприятие",
+    "Юбилей": "Юбилей",
+    "Выпускной": "Выпускной",
+    "Другое": "Другое",
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-booking]").forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>("[data-booking-form]");
+    const success = root.querySelector<HTMLElement>("[data-booking-success]");
+    const errorBox = root.querySelector<HTMLElement>("[data-form-error]");
+    const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
+    const progress = Array.from(root.querySelectorAll<HTMLElement>("[data-progress]"));
+    const count = root.querySelector<HTMLElement>("[data-booking-count]");
+    const head = root.querySelector<HTMLElement>("[data-booking-head]");
+    const eventError = root.querySelector<HTMLElement>("[data-event-error]");
+    const dateInput = root.querySelector<HTMLInputElement>("[data-booking-date]");
+    const dateValue = root.querySelector<HTMLInputElement>("[data-date-value]");
+    const phone = root.querySelector<HTMLInputElement>("#booking-phone");
+    const nameInput = root.querySelector<HTMLInputElement>("#booking-name");
+    const next = root.querySelector<HTMLButtonElement>("[data-booking-next]");
+    const back = root.querySelector<HTMLButtonElement>("[data-booking-back]");
+    const submit = root.querySelector<HTMLButtonElement>("[data-booking-submit]");
+    const reset = root.querySelector<HTMLButtonElement>("[data-booking-reset]");
+    const fallback = root.querySelector<HTMLAnchorElement>("[data-telegram-fallback]");
+    const comment = root.querySelector<HTMLInputElement>("[data-booking-comment]");
+    const city = root.querySelector<HTMLInputElement>("[data-booking-city]");
+    const contact = root.querySelector<HTMLSelectElement>("[data-booking-contact]");
+    const commentFull = root.querySelector<HTMLInputElement>("[data-comment-full]");
+    const referer = root.querySelector<HTMLInputElement>("[data-tilda-referer]");
+    const cookie = root.querySelector<HTMLInputElement>("[data-tilda-cookie]");
+    if (!form || !success || !errorBox || !dateInput || !dateValue || !phone || !nameInput || !submit) return;
+
+    let started = false;
+    let sending = false;
+    const track = (goal: string) => (window as unknown as { nuTrackGoal?: (g: string) => void }).nuTrackGoal?.(goal);
+
+    const today = new Date();
+    const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    dateInput.min = iso;
+    dateInput.addEventListener("focus", () => {
+      if (!dateInput.value) dateInput.showPicker?.();
+    }, { once: true });
+
+    const setStep = (n: number) => {
+      steps.forEach((step) => { step.hidden = step.dataset.step !== String(n); });
+      progress.forEach((bar) => { bar.classList.toggle("is-active", Number(bar.dataset.progress) <= n); });
+      if (count) count.textContent = `0${n} / 02`;
+      errorBox.hidden = true;
+    };
+
+    root.addEventListener("focusin", (event) => {
+      if (!started && (event.target as HTMLElement).matches("input, select, textarea")) {
+        started = true;
+        track("form_start");
+      }
+    });
+
+    const selectedEvent = () => form.querySelector<HTMLInputElement>('input[name="Формат мероприятия"]:checked');
+    form.querySelectorAll<HTMLInputElement>('input[name="Формат мероприятия"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (eventError) { eventError.textContent = ""; eventError.classList.remove("is-visible"); }
+      });
+    });
+
+    next?.addEventListener("click", () => {
+      if (!selectedEvent()) {
+        if (eventError) {
+          eventError.textContent = "Пожалуйста, выберите повод — так я сразу пойму, о каком формате речь.";
+          eventError.classList.add("is-visible");
+        }
+        form.querySelector<HTMLInputElement>('input[name="Формат мероприятия"]')?.focus();
+        return;
+      }
+      setStep(2);
+      nameInput.focus();
+    });
+
+    back?.addEventListener("click", () => {
+      setStep(1);
+      selectedEvent()?.focus();
+    });
+
+    const digitsOf = (value: string) => value.replace(/\D/g, "");
+    const formatPhone = (raw: string) => {
+      let digits = digitsOf(raw);
+      if (!digits) return "";
+      if (digits[0] === "8") digits = "7" + digits.slice(1);
+      if (digits[0] !== "7") digits = "7" + digits;
+      digits = digits.slice(0, 11);
+      let out = "+7";
+      if (digits.length > 1) out += ` (${digits.slice(1, 4)}`;
+      if (digits.length >= 5) out += `) ${digits.slice(4, 7)}`;
+      if (digits.length >= 8) out += `-${digits.slice(7, 9)}`;
+      if (digits.length >= 10) out += `-${digits.slice(9, 11)}`;
+      return out;
+    };
+    phone.addEventListener("input", () => {
+      phone.value = formatPhone(phone.value);
+      phone.setCustomValidity("");
+    });
+    phone.addEventListener("blur", () => {
+      if (phone.value && digitsOf(phone.value).length !== 11) {
+        phone.setCustomValidity("Введите телефон полностью — 11 цифр.");
+      }
+    });
+
+    const displayDate = (value: string) => {
+      if (!value) return "";
+      const [y, m, d] = value.split("-");
+      return `${d}.${m}.${y}`;
+    };
+    const tildaDate = (value: string) => {
+      if (!value) return "";
+      const [y, m, d] = value.split("-");
+      return `${d}-${m}-${y}`;
+    };
+
+    const showFallback = (name: string, phoneRaw: string, eventName: string) => {
+      const text = [
+        "Здравствуйте, Никита! Хочу проверить дату и обсудить мероприятие.",
+        `Имя: ${name}`,
+        `Телефон: ${phoneRaw}`,
+        `Формат: ${eventName}`,
+        dateInput.value ? `Дата: ${displayDate(dateInput.value)}` : "Дата: пока не определена",
+        city?.value ? `Город/площадка: ${city.value}` : "",
+        contact?.value ? `Удобная связь: ${contact.value}` : "",
+        comment?.value ? `Комментарий: ${comment.value}` : "",
+      ].filter(Boolean).join("\n");
+      if (fallback) fallback.href = `https://t.me/umnikovlife?text=${encodeURIComponent(text)}`;
+      errorBox.hidden = false;
+    };
+
+    const showSuccess = (name: string) => {
+      track("form_submit");
+      form.hidden = true;
+      if (head) head.hidden = true;
+      success.hidden = false;
+      const firstName = name.trim().split(/\s+/)[0] || "друг";
+      const nameEl = success.querySelector<HTMLElement>("[data-success-name]");
+      if (nameEl) nameEl.textContent = firstName;
+      success.focus({ preventScroll: true });
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      errorBox.hidden = true;
+
+      const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+      if (honeypot?.value) {
+        showSuccess(nameInput.value || "друг");
+        return;
+      }
+
+      const digits = digitsOf(phone.value);
+      if (digits.length !== 11) {
+        phone.setCustomValidity("Введите телефон полностью — 11 цифр.");
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const eventName = selectedEvent()?.value || "Другое";
+      const name = nameInput.value.trim();
+      dateValue.value = tildaDate(dateInput.value);
+      if (referer) referer.value = window.location.href;
+      if (cookie) cookie.value = document.cookie;
+      const extra = [
+        city?.value.trim() ? `Город/площадка: ${city.value.trim()}` : "",
+        contact?.value ? `Удобная связь: ${contact.value}` : "",
+        comment?.value.trim() ? `Комментарий: ${comment.value.trim()}` : "",
+      ].filter(Boolean).join("\n");
+      if (commentFull) commentFull.value = extra;
+
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === "string") body.append(key, value);
+      });
+      // Keep the canonical format value even if an unknown browser omitted it.
+      body.set("Формат мероприятия", optionsMap[eventName] || eventName);
+
+      sending = true;
+      submit.disabled = true;
+      submit.setAttribute("aria-busy", "true");
+      const originalLabel = submit.innerHTML;
+      submit.textContent = "Отправляю…";
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 16000);
+
+      try {
+        const response = await fetch("https://forms.tildacdn.com/procces/", {
+          method: "POST",
+          body,
+          headers: { "Accept": "application/json, text/javascript, */*; q=0.01" },
+          credentials: "omit",
+          signal: controller.signal,
+        });
+        let data: { error?: unknown } | null = null;
+        const text = await response.text();
+        try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+        if (!response.ok || (data && data.error)) throw new Error("Форма не принята");
+        showSuccess(name);
+      } catch (error) {
+        showFallback(name, phone.value, optionsMap[eventName] || eventName);
+      } finally {
+        window.clearTimeout(timeout);
+        sending = false;
+        submit.disabled = false;
+        submit.removeAttribute("aria-busy");
+        submit.innerHTML = originalLabel;
+      }
+    });
+
+    reset?.addEventListener("click", () => {
+      form.reset();
+      if (commentFull) commentFull.value = "";
+      if (dateValue) dateValue.value = "";
+      phone.setCustomValidity("");
+      errorBox.hidden = true;
+      success.hidden = true;
+      form.hidden = false;
+      if (head) head.hidden = false;
+      setStep(1);
+      root.scrollIntoView({ behavior: "smooth", block: "center" });
+      nameInput.focus({ preventScroll: true });
+    });
+  });
+</script>

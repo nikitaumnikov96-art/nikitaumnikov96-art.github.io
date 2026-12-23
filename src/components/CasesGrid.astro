@@ -1,0 +1,29 @@
+---
+import { cases } from "../data/cases";
+interface Props {
+  limit?: number;
+}
+const { limit = cases.length } = Astro.props;
+---
+<div class="cases-grid">
+  {cases.slice(0, limit).map((item, index) => (
+    <article class="case-card" data-reveal style={`--delay: ${(index % 2) * 0.07}s`}>
+      <div class="case-card__top">
+        <h3 class="case-card__client">{item.client}</h3>
+        <span class="case-card__id" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+      </div>
+      <p class="case-card__project">{item.format}</p>
+      <p class="case-card__task">{item.project}. {item.task}</p>
+      <dl class="case-card__details">
+        <div>
+          <dt>Что сделал</dt>
+          <dd>{item.action}</dd>
+        </div>
+        <div>
+          <dt>Результат</dt>
+          <dd>{item.result}</dd>
+        </div>
+      </dl>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,226 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Gallery from "../components/Gallery.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { graduationFaq } from "../data/faq";
+import { reviewsByCategory } from "../data/reviews";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/graduation-speaking.jpg";
+import galleryGuests from "../assets/images/graduation-guests.jpg";
+import galleryTalk from "../assets/images/graduation-talk.jpg";
+import gallerySpeaking from "../assets/images/graduation-speaking.jpg";
+
+const graduationReviews = reviewsByCategory("graduation");
+const galleryItems = [
+  { src: galleryGuests, alt: "Выпускницы 2024 года в нарядных платьях на праздничном вечере", caption: "Выпускной · 2024" },
+  { src: gallerySpeaking, alt: "Никита Умников с микрофоном ведёт выпускной вечер в банкетном зале", caption: "Живое ведение без школьной самодеятельности" },
+  { src: galleryTalk, alt: "Никита Умников общается с выпускницами за праздничным столом", caption: "Тот самый формат «на равных»" },
+];
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/graduation/#faq`,
+  mainEntity: graduationFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${site.url}/graduation/#service`,
+  name: "Ведущий на выпускной вечер",
+  serviceType: "Ведение выпускного",
+  description: "Современный ведущий на выпускной для учеников, родителей и учителей. Живой формат без пошлости и неловких конкурсов в Москве, Обнинске и Калужской области.",
+  provider: { "@id": `${site.url}/#person` },
+  areaServed: ["Москва", "Обнинск", "Калужская область", "Россия"],
+  offers: { "@type": "Offer", priceCurrency: "RUB", priceSpecification: { "@type": "PriceSpecification", minPrice: "10000", priceCurrency: "RUB" }, url: `${site.url}/graduation/` },
+};
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Выпускные", item: `${site.url}/graduation/` },
+  ],
+};
+const title = "Ведущий на выпускной в Москве и Обнинске — Никита Умников";
+const description =
+  "Ведущий на выпускной, которого примут ученики, родители и учителя. Современная программа, живой юмор без пошлости. Москва и Обнинск.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/graduation.jpg" schema={[serviceSchema, faqSchema, breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Выпускные" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Выпускные · 9 и 11 класс</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Ведущий на выпускной, <span class="serif">которого примут все.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Не школьная линейка и не «взрослый тамада из прошлого». Современный, уважительный и по-настоящему живой вечер, с которого начинается новая глава.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--solid" href="#booking" data-goal="cta_hero_graduation">Проверить дату выпускного</a>
+            <a class="btn btn--ghost" href="/blog/vypusknoi-2027-kak-vybrat-vedushchego/">Как выбрать ведущего</a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Без кринжа и пошлости</li>
+            <li>Для учеников, родителей и учителей</li>
+            <li>С уважением к традициям школы</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников с микрофоном и планшетом ведёт выпускной вечер в банкетном зале"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>2024–2025</strong>
+            <span>годы реальных выпускных — и слова родителей, которым не было стыдно за программу</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Современно · уважительно · живо</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="quote-band__text">Выпускной — это не финал. Это <em>точка отсчёта.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Для родителей и класса</p>
+        <h2 class="intro-title">Вечер, где <span class="serif">взрослеют все.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .08s">
+        <p>Выпускной — редкий формат, где за одним столом встречаются три мира: выпускники, их родители и учителя. У каждого свои ожидания. Кто-то хочет красивый официальный вечер, кто-то — музыку и свободу, кто-то — просто успеть сказать спасибо.</p>
+        <p><strong>Хороший ведущий не выбирает чью-то сторону.</strong> Он создаёт пространство, в котором комфортно всем, и помогает вечеру двигаться естественно.</p>
+        <ul class="check-grid">
+          <li>Современно, но не навязчиво</li>
+          <li>Официальная часть без скуки</li>
+          <li>Интерактивы без принуждения</li>
+          <li>Тёплое отношение к учителям и семье</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Что происходит на вечере</p>
+          <h2 class="section-head__title">Не набор номеров.<br /><span class="serif">Цельный вечер.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Гибкий сценарий, который подстраивается под ваш класс, площадку и людей в зале.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--half info-card--dark" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Живой старт</h3>
+          <p class="info-card__text">Встречаем гостей, знакомим поколения и задаём настроение. Без пафосного вступления «здравствуйте, дорогие выпускники» — сразу к делу и к людям.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal style="--delay: .04s">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Слова, которые важны</h3>
+          <p class="info-card__text">Поздравления учителей, родителей и самих ребят. Помогаю построить официальную часть так, чтобы она была содержательной, но не затянутой.</p>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal>
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Интерактивы без неловкости</h3>
+          <p class="info-card__text">Лёгкие командные форматы, музыкальные угадайки, добрые номинации класса. Никто не обязан выходить на сцену или выполнять задания.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal style="--delay: .04s">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">Эмоциональный финал</h3>
+          <p class="info-card__text">Песня, общий танец, фото или небольшой сюрприз — то, что останется в памяти и в кадрах. Финал, который хочется сохранить.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">С реального выпускного</p>
+          <h2 class="section-head__title">Атмосфера,<br /><span class="serif">которую видно.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Выпускной 2024 года в Обнинске. Настоящие эмоции без постановочных улыбок.</p>
+        </div>
+      </div>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section section--ivory-warm">
+    <div class="container split">
+      <div class="split__visual" data-reveal>
+        <div class="split__image" style="aspect-ratio: 0.92;">
+          <Picture
+            src={heroImg}
+            alt="Никита Умников ведёт выпускной вечер — живое общение с залом"
+            formats={["webp"]}
+            widths={[480, 720, 960, 1200]}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            quality={82}
+            loading="lazy"
+          />
+        </div>
+        <div class="split__caption">Родители должны отдыхать. Дети — чувствовать себя взрослыми. Учителя — быть рядом с классом, а не над ним.</div>
+      </div>
+      <div class="split__copy" data-reveal style="--delay: .08s">
+        <p class="eyebrow">Родительскому комитету</p>
+        <h2 class="split__title">Вы готовите праздник.<br /><span class="serif">Я беру на себя вечер.</span></h2>
+        <div class="split__text">
+          <p>Организация выпускного и так требует времени. Я связываюсь с площадкой, уточняю технические детали, согласую тайминг с классным руководителем и родителями. Вы приходите как гости — и проживаете этот вечер вместе с детьми.</p>
+          <p>Заранее обсудим, что важно для класса, какие традиции школы бережно сохранить и что точно не нужно.</p>
+        </div>
+        <div style="margin-top: 27px;">
+          <a class="link-arrow" href="/blog/vypusknoi-2027-kak-vybrat-vedushchego/">Чек-лист: как выбрать ведущего на выпускной</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Отзывы родителей</p>
+          <h2 class="section-head__title">«Спасибо за атмосферу,<br /><span class="serif">которую вы создали».</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <a class="link-arrow" href="/reviews/">Все отзывы</a>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={graduationReviews} />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={graduationFaq} eyebrow="О выпускных" title="Вопросы, которые <span class='serif'>волнуют родителей.</span>" lead="Возраст, формат, официальная часть, подготовка и сроки бронирования." />
+
+  <BookingSection defaultEvent="Выпускной" pageLabel="Выпускной" lead="Расскажите о классе, дате и площадке. Я проверю дату, предложу формат и помогу родительскому комитету с организационными вопросами." />
+</BaseLayout>

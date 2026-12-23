@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { privacyHtml } from "../data/privacy";
+import { site } from "../data/site";
+
+const title = "Политика обработки персональных данных — Никита Умников";
+const description =
+  "Политика в отношении обработки персональных данных оператора Умникова Никиты Евгеньевича. Порядок сбора, хранения, использования и защиты персональных данных на сайте nikitaumnikov.ru.";
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Политика обработки персональных данных", item: `${site.url}/pdd/` },
+  ],
+};
+---
+<BaseLayout title={title} description={description} ogImage="/og/default.jpg" schema={[breadcrumbsSchema]}>
+  <section class="section" style="padding-bottom: 40px;">
+    <div class="container" style="max-width: 990px;">
+      <Breadcrumbs items={[{ label: "Политика обработки персональных данных" }]} />
+      <p class="eyebrow">Документы</p>
+      <h1 class="article-title" style="max-width: 14ch; font-size: clamp(2.7rem, 5.4vw, 5rem);">Политика обработки <span class="serif">персональных данных</span></h1>
+      <p class="article-lead">Действующая редакция политики оператора Умникова Никиты Евгеньевича. Здесь описано, какие данные мы получаем через сайт, зачем они нужны и как защищаются.</p>
+      <div class="article-meta">
+        <span class="review-card__avatar" aria-hidden="true">152</span>
+        <span>
+          <span class="review-card__author">Редакция от 23 декабря 2026 года</span>
+          <span class="review-card__event">Соответствует Федеральному закону от 27.07.2006 № 152-ФЗ</span>
+        </span>
+      </div>
+      <p class="muted" style="margin-top: 22px; font-size: .83rem;">
+        Вопросы по обработке данных: <a href="mailto:nikita.umnikov96@mail.ru" style="text-decoration: underline; text-underline-offset: 3px;">nikita.umnikov96@mail.ru</a>
+      </p>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 10px; padding-bottom: 80px;">
+    <div class="container" style="max-width: 990px;">
+      <div class="prose privacy-prose" set:html={privacyHtml}></div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import Logo from "./Logo.astro";
+import { services, site, socials } from "../data/site";
+
+const year = 2026;
+const path = Astro.url.pathname;
+const bookingHref = path.startsWith("/pdd") || path.startsWith("/404") ? "/#booking" : "#booking";
+const infoLinks = [
+  { href: "/about/", label: "О Никите" },
+  { href: "/cases/", label: "Кейсы и клиенты" },
+  { href: "/reviews/", label: "Отзывы" },
+  { href: "/prices/", label: "Стоимость и условия" },
+  { href: "/blog/", label: "Блог" },
+  { href: "/contacts/", label: "Контакты" },
+];
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo />
+        <p class="site-footer__tagline">Вечер, который <em>запоминают</em></p>
+        <p style="max-width: 39ch; margin-bottom: 24px; color: rgba(251,248,241,.65); font-size: .88rem;">
+          Свадьбы, корпоративы, юбилеи и выпускные. Москва, Обнинск и вся Россия — с вниманием к людям и деталям.
+        </p>
+        <div class="footer-socials">
+          {socials.map((social) => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer" data-goal={`${social.icon}_click`}>
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="site-footer__cols">
+        <div class="footer-col">
+          <p class="footer-col__title">Форматы</p>
+          <ul>
+            {services.map((service) => (
+              <li><a href={service.path}>{service.navLabel}</a></li>
+            ))}
+            <li><a href="/prices/">Стоимость и условия</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col__title">О проекте</p>
+          <ul>
+            {infoLinks.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="footer-col" style="grid-column: 1 / -1; margin-top: 4px;">
+          <p class="footer-col__title">Связаться</p>
+          <div class="footer-col__contact">
+            <a href={site.phoneHref} data-goal="phone_click">{site.phone}</a>
+            <small>Ежедневно · отвечаю лично</small>
+          </div>
+          <ul>
+            <li><a href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Telegram {site.telegramHandle}</a></li>
+            <li><a href="/contacts/">Все контакты и география →</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {year} {site.name}. Все права защищены.</span>
+      <span>
+        <a href="/pdd/">Политика обработки персональных данных</a>
+        &nbsp;·&nbsp; Работаю по договору с юридическими и физическими лицами.
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Быстрые действия">
+  <a class="btn btn--ghost" href={site.phoneHref} data-goal="phone_click">Позвонить</a>
+  <a class="btn btn--solid" href={bookingHref} data-goal="cta_mobile">Проверить дату</a>
+</div>
+
+<div class="cookie-notice" id="cookie-notice" role="note" hidden>
+  <span>
+    Сайт использует cookie и Яндекс Метрику, чтобы понимать, какие страницы полезны. Продолжая работу, вы соглашаетесь с <a href="/pdd/">политикой обработки персональных данных</a>.
+  </span>
+  <button type="button" data-cookie-accept>Понятно</button>
+</div>

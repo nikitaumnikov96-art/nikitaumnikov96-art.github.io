@@ -1,0 +1,14 @@
+---
+import { clients } from "../data/site";
+---
+<div class="logo-marquee" aria-label="Компании и проекты, с которыми работал Никита Умников">
+  <div class="logo-marquee__track">
+    {[0, 1].map((groupIndex) => (
+      <div class="logo-marquee__group" aria-hidden={groupIndex === 1 ? "true" : undefined}>
+        {clients.map((client) => (
+          <span class="logo-marquee__item">{client}</span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

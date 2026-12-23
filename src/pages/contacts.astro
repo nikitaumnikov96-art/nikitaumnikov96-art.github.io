@@ -1,0 +1,142 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/about-portrait-bw.jpg";
+
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Контакты", item: `${site.url}/contacts/` },
+  ],
+};
+const contactSchema = {
+  "@type": "ContactPage",
+  "@id": `${site.url}/contacts/#contact`,
+  url: `${site.url}/contacts/`,
+  name: "Контакты ведущего Никиты Умникова",
+  description: "Телефон, Telegram, MAX и ВКонтакте. Москва, Обнинск и выезд по России.",
+  about: { "@id": `${site.url}/#person` },
+};
+const title = "Контакты ведущего Никиты Умникова — Москва и Обнинск";
+const description =
+  "Связаться с ведущим Никитой Умниковым: телефон +7 (953) 333-09-72, Telegram @umnikovlife, MAX и ВКонтакте. Москва, Обнинск, Калужская область и выезд по России.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/contacts.jpg" schema={[contactSchema, breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Контакты" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Контакты · личное общение</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Давайте <span class="serif">познакомимся.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Напишите или позвоните — трубку беру сам. Расскажите о дате, поводе и том, каким вы видите вечер. Я подскажу, с чего начать, даже если окончательного решения ещё нет.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--solid" href={site.phoneHref} data-goal="phone_click">{site.phone}</a>
+            <a class="btn btn--ghost" href={site.telegram} target="_blank" rel="noopener noreferrer" data-goal="telegram_click">Telegram {site.telegramHandle}</a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Ежедневно · отвечаю лично</li>
+            <li>Москва · Обнинск · Калужская область</li>
+            <li>Выезд по России и за рубеж — по договорённости</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Чёрно-белый портрет ведущего Никиты Умникова в костюме"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>24/7</strong>
+            <span>написать можно в любое время — отвечу, когда не на сцене</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Позвонить · написать · встретиться</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Связаться со мной</p>
+          <h2 class="section-head__title">Выбирайте <span class="serif">удобный способ.</span></h2>
+        </div>
+      </div>
+      <div class="bento">
+        <a class="info-card info-card--half info-card--dark" href={site.phoneHref} data-reveal data-goal="phone_click">
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Позвонить</h3>
+          <p class="info-card__text" style="font-size: 1.45rem; color: var(--gold-light); font-weight: 700; margin-bottom: 10px;">{site.phone}</p>
+          <p class="info-card__text">Личный телефон. Если не беру трубку — я на мероприятии. Напишите в Telegram или оставьте заявку, я перезвоню.</p>
+        </a>
+        <a class="info-card info-card--half info-card--gold" href={site.telegram} target="_blank" rel="noopener noreferrer" data-reveal style="--delay: .05s" data-goal="telegram_click">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Telegram</h3>
+          <p class="info-card__text" style="font-size: 1.45rem; font-weight: 700; margin-bottom: 10px;">{site.telegramHandle}</p>
+          <p class="info-card__text">Самый быстрый способ. Можно прислать дату, площадку, ссылки и голосовое — отвечу лично.</p>
+        </a>
+        <a class="info-card info-card--half info-card--sage" href={site.max} target="_blank" rel="noopener noreferrer" data-reveal data-goal="max_click">
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">MAX</h3>
+          <p class="info-card__text">Пишите в мессенджер MAX — я на связи и там. Удобно, если вы уже пользуетесь этим приложением.</p>
+        </a>
+        <a class="info-card info-card--half" href={site.vk} target="_blank" rel="noopener noreferrer" data-reveal style="--delay: .05s" data-goal="vk_click">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">ВКонтакте</h3>
+          <p class="info-card__text">Фото и видео с мероприятий, новости и живое общение. Подписывайтесь, чтобы увидеть больше атмосферы.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">География</p>
+          <h2 class="section-head__title">Где я <span class="serif">работаю.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Основная география — Москва и Обнинск. Если ваш праздник в другом городе или стране, напишите: обсудим логистику и сроки.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--third" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Москва</h3>
+          <p class="info-card__text">Свадьбы, корпоративы, юбилеи, конференции и деловые вечера на любых площадках города и области.</p>
+        </article>
+        <article class="info-card info-card--third" data-reveal style="--delay: .05s;">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Обнинск</h3>
+          <p class="info-card__text">Родной город. Здесь я знаю многих подрядчиков и площадки — это помогает готовить событие быстрее и спокойнее.</p>
+        </article>
+        <article class="info-card info-card--third info-card--dark" data-reveal style="--delay: .1s;">
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Выезд</h3>
+          <p class="info-card__text">Россия и зарубежье — по договорённости. Учитываем дату, дорогу и проживание, если они необходимы.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <BookingSection defaultEvent="" pageLabel="Контакты" lead="Удобнее сразу оставить заявку? Заполните два коротких шага — я получу её и свяжусь с вами." />
+</BaseLayout>

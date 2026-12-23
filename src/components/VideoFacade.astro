@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from "astro";
+import { Picture } from "astro:assets";
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  kicker: string;
+  title: string;
+  duration: string;
+  videoSrc: string;
+  videoHref: string;
+}
+const { image, alt, kicker, title, duration, videoSrc, videoHref } = Astro.props;
+---
+<a
+  class="video-facade"
+  href={videoHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-video-open
+  data-video-src={videoSrc}
+  aria-label={`Смотреть шоурил: ${title}`}
+>
+  <Picture
+    src={image}
+    alt={alt}
+    formats={["webp"]}
+    widths={[640, 960, 1400, 1920]}
+    sizes="(max-width: 800px) 100vw, 1240px"
+    quality={84}
+    loading="lazy"
+    decoding="async"
+  />
+  <span class="video-facade__play" aria-hidden="true"></span>
+  <span class="video-facade__caption">
+    <span>
+      <strong>{title}</strong>
+      <span>{kicker}</span>
+    </span>
+    <span class="video-facade__duration">{duration}</span>
+  </span>
+</a>

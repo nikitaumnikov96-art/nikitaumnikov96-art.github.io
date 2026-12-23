@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import type { Post } from "../data/posts";
+
+interface Props {
+  post: Post;
+  delay?: number;
+}
+const { post, delay = 0 } = Astro.props;
+const href = `/blog/${post.slug}/`;
+---
+<article class="post-card" data-reveal style={`--delay: ${delay}s`}>
+  <a class="post-card__media" href={href} aria-label={`Читать статью: ${post.title}`}>
+    <Picture
+      src={post.image}
+      alt={post.imageAlt}
+      formats={["webp"]}
+      widths={[360, 560, 760, 1000]}
+      sizes="(max-width: 620px) 100vw, (max-width: 800px) 50vw, 33vw"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div class="post-card__meta">
+    <span>{post.category}</span>
+    <span>{post.readingTime} чтения</span>
+  </div>
+  <h2 class="post-card__title"><a href={href}>{post.title}</a></h2>
+  <p class="post-card__excerpt">{post.excerpt}</p>
+  <a class="link-arrow" href={href} aria-label={`Читать полностью: ${post.title}`}>Читать статью</a>
+</article>

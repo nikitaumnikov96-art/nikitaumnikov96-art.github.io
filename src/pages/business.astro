@@ -1,0 +1,254 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import LogoWall from "../components/LogoWall.astro";
+import CasesGrid from "../components/CasesGrid.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { businessFaq } from "../data/faq";
+import { reviewsByCategory } from "../data/reviews";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/corporate-speaker.jpg";
+import presentationImg from "../assets/images/corporate-stage.jpg";
+
+const b2bReviews = reviewsByCategory("business");
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/business/#faq`,
+  mainEntity: businessFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${site.url}/business/#service`,
+  name: "Ведущий на корпоратив, конференцию и деловое мероприятие",
+  serviceType: "Ведение корпоративных мероприятий",
+  description: "Ведущий корпоративов, конференций, выставок, награждений и деловых вечеров. Официальная и развлекательная части, работа с регламентом, договор и закрывающие документы.",
+  provider: { "@id": `${site.url}/#person` },
+  areaServed: ["Москва", "Обнинск", "Калужская область", "Россия"],
+  offers: { "@type": "Offer", priceCurrency: "RUB", priceSpecification: { "@type": "PriceSpecification", minPrice: "10000", priceCurrency: "RUB" }, url: `${site.url}/business/` },
+};
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Корпоративы", item: `${site.url}/business/` },
+  ],
+};
+const title = "Ведущий на корпоратив в Москве и Обнинске — Никита Умников";
+const description =
+  "Ведущий на корпоратив, конференцию и выставку. Деловой тон, живая энергия, точный регламент. 50+ компаний, договор и закрывающие документы.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/business.jpg" schema={[serviceSchema, faqSchema, breadcrumbsSchema]}>
+  <section class="page-hero page-hero--dark">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Корпоративы" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Корпоративы · деловые события</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Ведущий на корпоратив, <span class="serif">который понимает бизнес.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Корпоратив, конференция, выставка или награждение. Сначала — цель, аудитория и смысл. Потом — энергия, живой юмор и вечер, который команда действительно проживёт вместе.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--gold" href="#booking" data-goal="cta_hero_business">Обсудить мероприятие</a>
+            <a class="btn btn--ghost-light" href="/docs/nikita-umnikov-presentation.pdf" download data-goal="presentation_download">Скачать презентацию <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>50+ компаний-клиентов</li>
+            <li>Официальная и развлекательная части</li>
+            <li>Договор и закрывающие документы</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников в светлом костюме выступает на деловой сцене с микрофоном и планшетом"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>50+</strong>
+            <span>компаний-клиентов: от локального бизнеса до федеральных брендов</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Смысл · тайминг · энергия зала</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="quote-band__text">Сначала смысл.<br />Потом <em>настроение.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Деловым заказчикам</p>
+        <h2 class="intro-title">Сначала задача.<br /><span class="serif">Потом праздник.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .08s">
+        <p>У корпоративного мероприятия всегда есть заказчик и причина. Отметить результат, собрать команды, познакомить партнёров, сказать спасибо людям или запустить новый этап. <strong>Я начинаю с этой причины</strong> — и только затем мы выбираем форму.</p>
+        <p>Я одинаково уверенно чувствую себя в официальной части с регламентом и в живом вечере, где люди хотят смеяться и танцевать. Главное — не дать одному съесть другое.</p>
+        <ul class="check-grid">
+          <li>Цели, аудитория и ключевые смыслы</li>
+          <li>Регламент и работа со спикерами</li>
+          <li>Награждения и официальные блоки</li>
+          <li>Неформальная часть без пошлости</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Форматы</p>
+          <h2 class="section-head__title">От официальной части<br /><span class="serif">до танцев.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Под каждый формат — своя драматургия и свой способ удерживать внимание.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--wide info-card--dark" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Корпоратив и день компании</h3>
+          <p class="info-card__text">Годовой вечер, день рождения компании, профессиональный праздник или встреча команды. Соединяю официальные поздравления с живой программой, в которой участвуют все — от топ-менеджеров до новых сотрудников.</p>
+        </article>
+        <article class="info-card" data-reveal style="--delay: .04s">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Конференция и форум</h3>
+          <p class="info-card__text">Ведущий и модератор конференции: представляю спикеров, держу регламент, помогаю аудитории задавать вопросы и связываю блоки в единую историю.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal>
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Выставка и презентация</h3>
+          <p class="info-card__text">Официальное открытие, презентация продукта, работа с партнёрами и гостями. Опыт — выставка инженерной сантехники «Персей», где собрались более 10 компаний.</p>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal style="--delay: .05s">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">Награждение</h3>
+          <p class="info-card__text">Церемония, где важно каждого назвать по имени, соблюсти очерёдность и создать ощущение настоящего признания — без затянутых пауз.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Опыт сотрудничества</p>
+          <h2 class="section-head__title">Компании,<br /><span class="serif">которые меня выбирают.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Более 50 компаний-клиентов. Среди них — производители, HoReCa, ритейл, девелопмент, общественные проекты и event-команды.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <LogoWall />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory-warm">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Кейсы</p>
+          <h2 class="section-head__title">Задачи,<br /><span class="serif">которые мы решили.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <a class="link-arrow" href="/cases/">Смотреть все кейсы</a>
+        </div>
+      </div>
+      <CasesGrid limit={3} />
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Отзывы компаний</p>
+          <h2 class="section-head__title">Слово заказчиков —<br /><span class="serif">сильнее презентации.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Маркетологи, директора и владельцы бизнеса — о совместной работе.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={b2bReviews} dark />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="split__visual" data-reveal>
+        <div class="split__image" style="border-radius: 160px 30px 30px 30px;">
+          <Picture
+            src={presentationImg}
+            alt="Никита Умников выступает на сцене форума «Люди решают»"
+            formats={["webp"]}
+            widths={[480, 720, 960, 1200]}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            quality={83}
+            loading="lazy"
+          />
+        </div>
+        <div class="split__caption">Официальная часть может быть живой. Главное — понимать, зачем она нужна.</div>
+      </div>
+      <div class="split__copy" data-reveal style="--delay: .08s">
+        <p class="eyebrow">Для согласования</p>
+        <h2 class="split__title">Презентация<br /><span class="serif">для вашего руководителя.</span></h2>
+        <div class="split__text">
+          <p>Собрал опыт, кейсы, форматы работы, ориентиры по стоимости и условия в одном PDF. Удобно переслать руководителю, в отдел маркетинга или event-команде — и вернуться к разговору предметно.</p>
+          <p>Если нужно, подготовлю коммерческое предложение под вашу задачу и бюджет.</p>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--solid" href="/docs/nikita-umnikov-presentation.pdf" download data-goal="presentation_download">Скачать PDF-презентацию <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="/prices/">Условия работы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Как мы работаем</p>
+          <h2 class="section-head__title">Прозрачный процесс —<br /><span class="serif">без сюрпризов.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">От брифа до вечера — понятные этапы, ответственные и сроки.</p>
+        </div>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <Faq items={businessFaq} eyebrow="О корпоративах" title="Что важно знать <span class='serif'>до брифа.</span>" lead="Формат, документы, подготовка и сроки. Если остались вопросы по вашему событию — обсудим." />
+
+  <BookingSection defaultEvent="Корпоративное мероприятие" pageLabel="Корпоративы" lead="Расскажите о задаче, дате и аудитории. Я проверю календарь и предложу формат, который усилит именно ваше событие." />
+</BaseLayout>

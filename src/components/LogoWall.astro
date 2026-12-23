@@ -1,0 +1,12 @@
+---
+import { clients } from "../data/site";
+interface Props {
+  limit?: number;
+}
+const { limit = clients.length } = Astro.props;
+---
+<div class="logo-wall" aria-label="Клиенты и проекты">
+  {clients.slice(0, limit).map((client) => (
+    <div class="logo-wall__item">{client}</div>
+  ))}
+</div>

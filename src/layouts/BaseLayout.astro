@@ -1,0 +1,326 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/oswald";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  article?: { publishedTime: string; modifiedTime: string };
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage = "/og/default.jpg",
+  ogType = "website",
+  schema = [],
+  article,
+  noindex = false,
+} = Astro.props;
+
+const origin = (Astro.site ?? new URL("https://nikitaumnikov.ru")).origin;
+const canonical = new URL(Astro.url.pathname || "/", origin).href;
+const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, origin).href;
+const isProduction = origin === "https://nikitaumnikov.ru";
+const analyticsEnabled = import.meta.env.PROD && isProduction;
+const robots = noindex || !isProduction ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+const extraSchemas = Array.isArray(schema) ? schema : [schema];
+const METRIKA_ID = 108748113;
+
+const baseGraph = [
+  {
+    "@type": "WebSite",
+    "@id": `${origin}/#website`,
+    url: `${origin}/`,
+    name: `${site.name} — ведущий мероприятий`,
+    description: "Официальный сайт ведущего Никиты Умникова: свадьбы, корпоративы, юбилеи и выпускные в Москве, Обнинске и по всей России.",
+    inLanguage: "ru-RU",
+    publisher: { "@id": `${origin}/#person` },
+  },
+  {
+    "@type": "Person",
+    "@id": `${origin}/#person`,
+    name: site.legalName,
+    alternateName: "Никита Умников",
+    jobTitle: "Ведущий мероприятий",
+    url: `${origin}/`,
+    image: `${origin}/og/default.jpg`,
+    telephone: site.phone,
+    description: "Ведущий свадеб, корпоративов, юбилеев и выпускных. На сцене с 2014 года: более 250 мероприятий и 50 компаний-клиентов.",
+    sameAs: [site.telegram, site.vk, site.max],
+    knowsAbout: ["свадьбы", "корпоративные мероприятия", "юбилеи", "выпускные", "деловые события", "конференции"],
+    workLocation: [
+      { "@type": "Place", name: "Москва" },
+      { "@type": "Place", name: "Обнинск" },
+    ],
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": `${origin}/#business`,
+    name: "Никита Умников — ведущий мероприятий",
+    url: `${origin}/`,
+    image: `${origin}/og/default.jpg`,
+    telephone: site.phone,
+    priceRange: "от 10 000 ₽",
+    description: "Профессиональный ведущий свадеб, корпоративов, юбилеев, выпускных, выставок и конференций. Индивидуальная программа, договор, работа с подрядчиками.",
+    founder: { "@id": `${origin}/#person` },
+    provider: { "@id": `${origin}/#person` },
+    areaServed: [
+      { "@type": "City", name: "Москва" },
+      { "@type": "City", name: "Обнинск" },
+      { "@type": "AdministrativeArea", name: "Калужская область" },
+      { "@type": "Country", name: "Россия" },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Обнинск",
+      addressRegion: "Калужская область",
+      addressCountry: "RU",
+    },
+    makesOffer: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ведущий на свадьбу" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ведущий на корпоратив" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ведущий на юбилей" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ведущий на выпускной" } },
+    ],
+  },
+  ...extraSchemas,
+];
+
+const graph = { "@context": "https://schema.org", "@graph": baseGraph };
+const safeJson = JSON.stringify(graph).replace(/</g, "\\u003c");
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#123c36" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Никита Умников" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {article && <meta property="article:published_time" content={article.publishedTime} />}
+    {article && <meta property="article:modified_time" content={article.modifiedTime} />}
+    {article && <meta property="article:author" content={site.name} />}
+
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      window.dataLayer = window.dataLayer || [];
+    </script>
+    <script type="application/ld+json" set:html={safeJson} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+      <div class="video-dialog__bar">
+        <span id="video-dialog-title">Шоурил · Никита Умников</span>
+        <button class="dialog-close" type="button" aria-label="Закрыть видео" data-dialog-close>×</button>
+      </div>
+      <div class="video-dialog__body" data-video-body></div>
+      <div class="video-dialog__foot">
+        <span>Живые эмоции — без монтажных трюков.</span>
+        <a href="https://vkvideo.ru/video33380173_456239740" target="_blank" rel="noopener noreferrer">Открыть в VK Видео ↗</a>
+      </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox__bar">
+        <span id="lightbox-title">Фото с мероприятий</span>
+        <button class="dialog-close" type="button" aria-label="Закрыть фото" data-dialog-close>×</button>
+      </div>
+      <div class="lightbox__body">
+        <img alt="Фото с мероприятия" data-lightbox-img />
+      </div>
+      <div class="lightbox__caption" data-lightbox-caption></div>
+    </dialog>
+
+    {analyticsEnabled && (
+      <script is:inline define:vars={{ METRIKA_ID }}>
+        if (location.hostname === "nikitaumnikov.ru" || location.hostname === "www.nikitaumnikov.ru") {
+          (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            k=e.createElement(t); a=e.getElementsByTagName(t)[0];
+            k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
+          })(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+          ym(METRIKA_ID,"init",{
+            clickmap:true,
+            trackLinks:true,
+            accurateTrackBounce:true,
+            webvisor:true,
+            ecommerce:"dataLayer"
+          });
+          window.nuMetrikaId = METRIKA_ID;
+        }
+      </script>
+      <noscript><div><img src={`https://mc.yandex.ru/watch/${METRIKA_ID}`} style="position:absolute; left:-9999px;" alt="Яндекс Метрика" /></div></noscript>
+    )}
+
+    <script>
+      const header = document.querySelector<HTMLElement>("[data-header]");
+      const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 12);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Goals: Яндекс Метрика + dataLayer
+      const trackGoal = (name: string) => {
+        if (!name) return;
+        (window as unknown as { dataLayer: unknown[] }).dataLayer.push({ event: name });
+        const ymId = (window as unknown as { nuMetrikaId?: number }).nuMetrikaId;
+        const ymFn = (window as unknown as { ym?: (...args: unknown[]) => void }).ym;
+        if (ymId && ymFn) ymFn(ymId, "reachGoal", name);
+      };
+      (window as unknown as { nuTrackGoal?: (name: string) => void }).nuTrackGoal = trackGoal;
+      document.addEventListener("click", (event) => {
+        const target = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-goal]");
+        if (target) trackGoal(target.dataset.goal || "");
+      });
+
+      // Mobile menu
+      const menu = document.getElementById("mobile-menu");
+      const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+      const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+      const setMenu = (open: boolean) => {
+        if (!menu || !openBtn) return;
+        menu.hidden = !open;
+        openBtn.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("is-locked", open);
+        if (open) {
+          window.setTimeout(() => closeBtn?.focus(), 50);
+        } else {
+          openBtn.focus();
+        }
+      };
+      openBtn?.addEventListener("click", () => setMenu(true));
+      closeBtn?.addEventListener("click", () => setMenu(false));
+      menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if ("IntersectionObserver" in window && revealEls.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      }
+
+      // Video dialog (click-to-load iframe)
+      const videoDialog = document.getElementById("video-dialog") as HTMLDialogElement | null;
+      const videoBody = document.querySelector<HTMLElement>("[data-video-body]");
+      const resetVideo = () => {
+        if (videoBody) videoBody.innerHTML = "";
+      };
+      document.querySelectorAll<HTMLAnchorElement>("[data-video-open]").forEach((trigger) => {
+        trigger.addEventListener("click", (event) => {
+          if (!videoDialog || !videoBody || typeof videoDialog.showModal !== "function") return;
+          event.preventDefault();
+          const src = trigger.dataset.videoSrc;
+          if (!src) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = src;
+          iframe.title = "Шоурил Никиты Умникова";
+          iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.loading = "eager";
+          videoBody.replaceChildren(iframe);
+          trackGoal("video_open");
+          videoDialog.showModal();
+        });
+      });
+      if (videoDialog) {
+        videoDialog.addEventListener("close", resetVideo);
+        videoDialog.addEventListener("click", (event) => {
+          if (event.target === videoDialog) videoDialog.close();
+        });
+      }
+
+      // Gallery lightbox
+      const lightbox = document.getElementById("lightbox") as HTMLDialogElement | null;
+      const lightboxImg = document.querySelector<HTMLImageElement>("[data-lightbox-img]");
+      const lightboxCaption = document.querySelector<HTMLElement>("[data-lightbox-caption]");
+      document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          if (!lightbox || !lightboxImg || typeof lightbox.showModal !== "function") return;
+          lightboxImg.src = trigger.dataset.full || "";
+          lightboxImg.alt = trigger.dataset.alt || "";
+          if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.alt || "";
+          trackGoal("gallery_open");
+          lightbox.showModal();
+        });
+      });
+      if (lightbox) {
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) lightbox.close();
+        });
+        lightbox.addEventListener("close", () => {
+          if (lightboxImg) {
+            lightboxImg.src = "";
+            lightboxImg.alt = "";
+          }
+        });
+      }
+      document.querySelectorAll<HTMLButtonElement>("[data-dialog-close]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.closest("dialog")?.close());
+      });
+
+      // Reset native dialog contents on Escape as well
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu && !menu.hidden) setMenu(false);
+      });
+
+      // Cookie notice
+      const cookieKey = "nu_cookie_ok";
+      const cookieNotice = document.getElementById("cookie-notice");
+      try {
+        if (cookieNotice && !localStorage.getItem(cookieKey)) {
+          window.setTimeout(() => { cookieNotice.hidden = false; }, 2800);
+        }
+      } catch {}
+      document.querySelector<HTMLButtonElement>("[data-cookie-accept]")?.addEventListener("click", () => {
+        try { localStorage.setItem(cookieKey, "1"); } catch {}
+        if (cookieNotice) cookieNotice.hidden = true;
+      });
+    </script>
+  </body>
+</html>

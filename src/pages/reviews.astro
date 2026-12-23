@@ -1,0 +1,139 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { reviewsByCategory } from "../data/reviews";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/wedding-toast.jpg";
+
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Отзывы", item: `${site.url}/reviews/` },
+  ],
+};
+const title = "Отзывы о ведущем Никите Умникове — реальные истории";
+const description =
+  "Отзывы о ведущем Никите Умникове: свадьбы, корпоративы, юбилеи и выпускные. Настоящие слова молодожёнов, родителей, руководителей и компаний-заказчиков.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/reviews.jpg" schema={[breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Отзывы" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Отзывы · без прикрас</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Слова, после которых <span class="serif">хочется проверить дату.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Лучше меня о вечерах говорят люди, которые их прожили: молодожёны, родители выпускников, юбиляры и компании-заказчики. Мы не придумывали эти отзывы — они собраны с сайта и презентации.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--solid" href="#booking" data-goal="cta_hero_reviews">Проверить свою дату</a>
+            <a class="btn btn--ghost" href="/cases/">Смотреть кейсы</a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Свадьбы · 7 отзывов</li>
+            <li>Корпоративы · 4 отзыва</li>
+            <li>Выпускные · 2 отзыва</li>
+            <li>Юбилеи · 1 отзыв</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников с гостями и молодожёнами на свадебном банкете"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>250+</strong>
+            <span>мероприятий, за каждым из которых — люди и их впечатления</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Живые эмоции · реальные истории</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Свадьбы</p>
+          <h2 class="section-head__title">«Пять часов<br /><span class="serif">пролетели как один миг».</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Один из самых дорогих комплиментов для ведущего — когда гости не считают время.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={reviewsByCategory("wedding")} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Корпоративы и деловые события</p>
+          <h2 class="section-head__title">«Гости были вовлечены<br /><span class="serif">с первых минут».</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Слова маркетологов, директоров и владельцев компаний — о работе на их мероприятиях.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={reviewsByCategory("business")} dark />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Юбилеи</p>
+          <h2 class="section-head__title">«Четыре часа<br /><span class="serif">пролетели незаметно».</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Когда за одним столом — гости от 14 до 63 лет, и каждому есть дело.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={reviewsByCategory("anniversary")} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Выпускные</p>
+          <h2 class="section-head__title">«Было всё супер,<br /><span class="serif">просто на высшем уровне».</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Слова родителей, которым важно, чтобы вечер понравился и детям, и взрослым.</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={reviewsByCategory("graduation")} />
+      </div>
+    </div>
+  </section>
+
+  <BookingSection defaultEvent="" pageLabel="Отзывы" lead="Хотите, чтобы в следующем отзыве были ваши слова? Давайте начнём с даты и пары вопросов о вашем событии." />
+</BaseLayout>

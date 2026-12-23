@@ -1,0 +1,267 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Gallery from "../components/Gallery.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import VideoFacade from "../components/VideoFacade.astro";
+import { weddingFaq } from "../data/faq";
+import { reviewsByCategory } from "../data/reviews";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/wedding-celebration.jpg";
+import splitImg from "../assets/images/wedding-group.jpg";
+import videoPoster from "../assets/images/wedding-group.jpg";
+import galleryCake from "../assets/images/wedding-cake.jpg";
+import galleryMirror from "../assets/images/wedding-ceremony.jpg";
+import galleryToast from "../assets/images/wedding-toast.jpg";
+import galleryCrowd from "../assets/images/outdoor-crowd.jpg";
+import galleryCeremony from "../assets/images/ceremony-couple.jpg";
+
+const galleryItems = [
+  { src: galleryCake, alt: "Молодожёны и ведущий у свадебного торта на банкете", span: "wide" as const },
+  { src: galleryMirror, alt: "Никита Умников с молодожёнами Кириллом и Дариной в зеркальном отражении на свадьбе", span: "tall" as const },
+  { src: galleryCeremony, alt: "Никита Умников на деревянной террасе в чёрном костюме перед свадебным торжеством", span: "tall" as const },
+  { src: galleryCrowd, alt: "Гости разных возрастов веселятся на свадебном банкете", span: "wide" as const },
+  { src: splitImg, alt: "Никита Умников и большая компания гостей на свадьбе за городом", span: "wide" as const },
+  { src: galleryToast, alt: "Никита Умников с гостями на свадебном банкете", span: "tall" as const },
+];
+
+const weddingReviews = reviewsByCategory("wedding");
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/wedding/#faq`,
+  mainEntity: weddingFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${site.url}/wedding/#service`,
+  name: "Ведущий на свадьбу",
+  serviceType: "Ведение свадьбы",
+  description: "Авторская программа и ведение свадьбы в Москве, Обнинске и Калужской области: без пошлых конкурсов, с живым юмором и вниманием к гостям.",
+  provider: { "@id": `${site.url}/#person` },
+  areaServed: ["Москва", "Обнинск", "Калужская область", "Россия"],
+  offers: { "@type": "Offer", priceCurrency: "RUB", priceSpecification: { "@type": "PriceSpecification", minPrice: "10000", priceCurrency: "RUB" }, url: `${site.url}/wedding/` },
+};
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Свадьбы", item: `${site.url}/wedding/` },
+  ],
+};
+const title = "Ведущий на свадьбу в Москве и Обнинске — Никита Умников";
+const description =
+  "Ведущий на свадьбу в Москве и Обнинске: без пошлых конкурсов, с живым юмором и бережной атмосферой. Авторская программа, координация подрядчиков.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/wedding.jpg" schema={[serviceSchema, faqSchema, breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Свадьбы" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Свадьбы · Москва / Обнинск</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Ведущий на свадьбу, <span class="serif">который слышит вас.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Ваш день не обязан быть «как у всех». Я бережно собираю атмосферу вокруг вашей пары: помогаю гостям знакомиться, держу ритм вечера и убираю всё, что вам не подходит.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--solid" href="#booking" data-goal="cta_hero_wedding">Проверить дату свадьбы</a>
+            <a class="btn btn--ghost" href="#wedding-showreel">Смотреть шоурил</a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Без пошлых конкурсов</li>
+            <li>5–6 часов программы</li>
+            <li>Работа с вашим DJ и площадкой</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников с молодожёнами и гостями на свадьбе за городом"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>250+</strong>
+            <span>мероприятий с 2014 года — для пар с разным характером</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Свадьба · история пары · ваш темп</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="quote-band__text">Свадьба — это не программа. Это <em>ваш общий ритм.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Для молодожёнов</p>
+        <h2 class="intro-title">Что главное?<br /><span class="serif">Чтобы было по-вашему.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .08s">
+        <p>Кто-то мечтает о большой шумной свадьбе с танцами до утра. Кому-то важно тихое торжество для двадцати самых близких. В обоих случаях задача ведущего одна: <strong>сделать так, чтобы вам было хорошо</strong>, а гости чувствовали себя желанными.</p>
+        <p>Поэтому я не приношу готовый сценарий. Сначала мы знакомимся, говорим о вас и ваших людях — и только потом появляется программа.</p>
+        <ul class="check-grid">
+          <li>Ваши границы юмора и формата</li>
+          <li>Состав гостей и их темперамент</li>
+          <li>Тайминг, площадка и подрядчики</li>
+          <li>Спокойствие в день свадьбы</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Моя зона ответственности</p>
+          <h2 class="section-head__title">Ваш день —<br /><span class="serif">без лишней суеты.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .08s">
+          <p class="section-lead">Вы наслаждаетесь праздником. Всё остальное — моя работа и зона внимания.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--half" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">Слышу вас</h3>
+          <p class="info-card__text">Бриф без анкет «для галочки»: история пары, ожидания, страхи, темы-табу и то, каким вы видите настроение вечера. Сценарий строится из ваших ответов.</p>
+        </article>
+        <article class="info-card info-card--half info-card--dark" data-reveal style="--delay: .06s">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Придумываю сценарий</h3>
+          <p class="info-card__text">Не набор конкурсов из интернета, а цельная история вечера: где встречаем гостей, где добавляем динамику, где оставляем место тишине и словам.</p>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal>
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Держу тайминг</h3>
+          <p class="info-card__text">Заранее связываюсь с DJ, звукорежиссёром, координатором площадки и фотографом. Каждый знает порядок и время — вы не тратите нервы на согласования.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal style="--delay: .06s">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">Читаю зал</h3>
+          <p class="info-card__text">Гибко подстраиваю программу под настроение гостей: добавляю динамику, если зал готов, и берегу атмосферу, если нужен более спокойный темп.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__visual" data-reveal>
+        <div class="split__image">
+          <Picture
+            src={splitImg}
+            alt="Никита Умников и большая компания гостей на свадьбе за городом"
+            formats={["webp"]}
+            widths={[480, 720, 960, 1200]}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            quality={83}
+            loading="lazy"
+          />
+        </div>
+        <div class="split__caption">На свадьбе нет «правильных» гостей. Есть ваши люди — и к каждому нужен свой подход.</div>
+      </div>
+      <div class="split__copy" data-reveal style="--delay: .08s">
+        <p class="eyebrow">Стиль ведения</p>
+        <h2 class="split__title">Без пошлости.<br /><span class="serif">С юмором и тактом.</span></h2>
+        <div class="split__text">
+          <p>Я не поднимаю гостей со стульев силой и не предлагаю конкурсы, за которые потом стыдно. Мои инструменты — живое общение, лёгкая импровизация, добрый юмор и форматы, где людям не нужно ломать себя.</p>
+          <p>При этом вечер не превращается в скучное собрание: я умею зажечь зал, удержать внимание и вернуть энергию, когда она начинает угасать.</p>
+        </div>
+        <ul class="check-grid">
+          <li>Юмор без унижения гостей</li>
+          <li>Активности без принуждения</li>
+          <li>Уважение к традициям семьи</li>
+          <li>Импровизация без потери плана</li>
+        </ul>
+        <div style="margin-top: 28px;">
+          <a class="link-arrow" href="/blog/kak-vybrat-vedushchego-na-svadbu/">10 вопросов ведущему до брони</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="wedding-showreel">
+    <div class="container">
+      <div class="showreel__head">
+        <div data-reveal>
+          <p class="eyebrow">Свадебный шоурил</p>
+          <h2 class="showreel__title">Почувствуйте темп<br /><span class="serif">за две минуты.</span></h2>
+        </div>
+        <div class="showreel__aside" data-reveal style="--delay: .08s">
+          <p>Лучше любого описания. Включите звук — и представьте, что этот вечер ваш.</p>
+          <a class="btn btn--gold" href="#booking" data-goal="cta_wedding_reel">Хочу такой вечер</a>
+        </div>
+      </div>
+      <div data-reveal>
+        <VideoFacade
+          image={videoPoster}
+          alt="Никита Умников и гости на свадьбе за городом"
+          kicker="Свадьбы · живые эмоции · ваш формат"
+          title="Свадебный шоурил"
+          duration="2 минуты"
+          videoSrc="https://vk.com/video_ext.php?oid=33380173&id=456239740&hd=2&autoplay=1"
+          videoHref="https://vkvideo.ru/video33380173_456239740"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Свадебные моменты</p>
+          <h2 class="section-head__title">Настоящее<br /><span class="serif">вместо постановки.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Смех, объятия, слёзы радости и танцы. Именно за этим мы и собираемся.</p>
+        </div>
+      </div>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Отзывы молодожёнов</p>
+          <h2 class="section-head__title">Их слова —<br /><span class="serif">лучшая рекомендация.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <a class="link-arrow" href="/reviews/">Все отзывы</a>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={weddingReviews} />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={weddingFaq} eyebrow="О свадьбе" title="Вопросы, которые <span class='serif'>задают чаще всего.</span>" lead="От тайминга и конкурсов до дресс-кода и работы с подрядчиками. Если остался свой вопрос — напишите." />
+
+  <BookingSection defaultEvent="Свадьба" pageLabel="Свадьба" lead="Расскажите, когда и где планируете свадьбу. Я проверю дату, задам несколько вопросов о вашем дне и предложу формат." />
+</BaseLayout>

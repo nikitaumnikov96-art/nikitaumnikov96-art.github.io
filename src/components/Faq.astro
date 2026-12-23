@@ -1,0 +1,37 @@
+---
+import type { FaqItem } from "../data/faq";
+interface Props {
+  items: FaqItem[];
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  ctaHref?: string;
+  id?: string;
+}
+const {
+  items,
+  eyebrow = "Вопросы",
+  title = "Отвечаю <span class='serif'>честно.</span>",
+  lead = "Собрал то, что чаще всего спрашивают до бронирования. Не нашли ответ — напишите, обсудим.",
+  ctaHref = "#booking",
+  id = "faq",
+} = Astro.props;
+---
+<section class="section section--ivory-warm" id={id}>
+  <div class="container faq-layout">
+    <div class="faq-layout__intro" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="faq-layout__title" set:html={title} />
+      <p>{lead}</p>
+      <a class="link-arrow" href={ctaHref}>Задать свой вопрос</a>
+    </div>
+    <div class="faq-list" data-reveal>
+      {items.map((item, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>{item.q}</summary>
+          <div class="faq-item__answer"><p>{item.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

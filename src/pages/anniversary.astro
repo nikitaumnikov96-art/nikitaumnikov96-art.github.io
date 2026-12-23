@@ -1,0 +1,195 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ReviewsSlider from "../components/ReviewsSlider.astro";
+import Faq from "../components/Faq.astro";
+import BookingSection from "../components/BookingSection.astro";
+import { anniversaryFaq } from "../data/faq";
+import { reviewsByCategory } from "../data/reviews";
+import { site } from "../data/site";
+
+import heroImg from "../assets/images/anniversary-cake.jpg";
+
+const anniversaryReviews = reviewsByCategory("anniversary");
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${site.url}/anniversary/#faq`,
+  mainEntity: anniversaryFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${site.url}/anniversary/#service`,
+  name: "Ведущий на юбилей и день рождения",
+  serviceType: "Ведение юбилея и семейного торжества",
+  description: "Ведущий на юбилей 50, 60, 70 лет и день рождения в Москве, Обнинске и Калужской области. Тёплая семейная атмосфера, вовлечение разных поколений, юмор без пошлости.",
+  provider: { "@id": `${site.url}/#person` },
+  areaServed: ["Москва", "Обнинск", "Калужская область", "Россия"],
+  offers: { "@type": "Offer", priceCurrency: "RUB", priceSpecification: { "@type": "PriceSpecification", minPrice: "10000", priceCurrency: "RUB" }, url: `${site.url}/anniversary/` },
+};
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Юбилеи", item: `${site.url}/anniversary/` },
+  ],
+};
+const title = "Ведущий на юбилей в Москве и Обнинске — Никита Умников";
+const description =
+  "Ведущий на юбилей и день рождения: тёплый семейный вечер, гости разных возрастов, живой юмор без пошлости. Москва, Обнинск и Калужская область.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/anniversary.jpg" schema={[serviceSchema, faqSchema, breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Юбилеи" }]} />
+      <div class="page-hero__grid">
+        <div class="page-hero__copy">
+          <p class="eyebrow" data-reveal>Юбилеи · дни рождения · семейные торжества</p>
+          <h1 class="page-hero__title" data-reveal style="--delay: .05s">
+            Ведущий на юбилей, <span class="serif">который собирает все поколения.</span>
+          </h1>
+          <p class="page-hero__lead" data-reveal style="--delay: .1s">
+            Тёплый вечер, где главный герой действительно чувствует себя главным. Где дети не скучают, взрослые не стесняются, а слова близких попадают точно в сердце.
+          </p>
+          <div class="page-hero__actions" data-reveal style="--delay: .15s">
+            <a class="btn btn--solid" href="#booking" data-goal="cta_hero_anniversary">Проверить дату юбилея</a>
+            <a class="btn btn--ghost" href="#reviews">Отзывы о юбилеях</a>
+          </div>
+          <ul class="page-hero__points" data-reveal style="--delay: .2s">
+            <li>Для гостей от мала до велика</li>
+            <li>Без неловких конкурсов</li>
+            <li>Юбилей, день рождения, семейный праздник</li>
+          </ul>
+        </div>
+        <div class="page-hero__visual" data-reveal style="--delay: .12s">
+          <div class="page-hero__photo">
+            <Picture
+              src={heroImg}
+              alt="Никита Умников с праздничным тортом и воздушными шарами на семейном торжестве"
+              formats={["webp"]}
+              widths={[420, 640, 860, 1100]}
+              sizes="(max-width: 800px) 86vw, 42vw"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="page-hero__stamp">
+            <strong>14–63</strong>
+            <span>года — возраст гостей на реальном юбилее, где нашлось дело каждому</span>
+          </div>
+          <span class="page-hero__vertical" aria-hidden="true">Семья · друзья · коллеги · дети</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="quote-band__text">Юбилей — это не отчёт о прожитом. Это <em>вечер в вашу честь.</em></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Главное в юбилее</p>
+        <h2 class="intro-title">Не «отметить».<br /><span class="serif">Прожить вместе.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .08s">
+        <p>На юбилей собираются люди, которые знают героя вечера с разных сторон: семья, школьные друзья, коллеги, соседи. Кто-то готов сказать тост, кто-то стесняется, кто-то приехал с детьми. <strong>Моя задача — сделать так, чтобы всем было хорошо.</strong></p>
+        <p>Без длинных официальных пауз, неловких сценок и конкурсов «для галочки». Вместо этого — уважение к человеку, внимание к его истории и лёгкая энергия, которая держит вечер.</p>
+        <ul class="check-grid">
+          <li>Тёплые слова вместо пафоса</li>
+          <li>Активности для разных возрастов</li>
+          <li>Уважение к семейным традициям</li>
+          <li>Комфортный темп без спешки</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Что можно включить</p>
+          <h2 class="section-head__title">Сценарий,<br /><span class="serif">собранный вокруг вас.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <p class="section-lead">Необязательно использовать всё. Выбираем только то, что откликается вам и вашей семье.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <article class="info-card info-card--half" data-reveal>
+          <span class="info-card__num">01</span>
+          <h3 class="info-card__title">История в фотографиях</h3>
+          <p class="info-card__text">Собираем семейный альбом на экране: детство, работа, путешествия, важные люди. Ведущий бережно связывает кадры в небольшую историю — без лишней патетики.</p>
+        </article>
+        <article class="info-card info-card--half info-card--dark" data-reveal style="--delay: .05s">
+          <span class="info-card__num">02</span>
+          <h3 class="info-card__title">Слова близких</h3>
+          <p class="info-card__text">Готовим короткие тосты, видео-послания и тёплые сюрпризы. Помогаю близким сказать самое главное — коротко, искренне и вовремя.</p>
+        </article>
+        <article class="info-card info-card--half info-card--gold" data-reveal>
+          <span class="info-card__num">03</span>
+          <h3 class="info-card__title">Лёгкие интерактивы</h3>
+          <p class="info-card__text">Форматы, где не нужно выходить на сцену: «правда или миф» о герое вечера, угадай мелодию, тёплые командные задания за столами. Участие — добровольное.</p>
+        </article>
+        <article class="info-card info-card--half" data-reveal style="--delay: .05s">
+          <span class="info-card__num">04</span>
+          <h3 class="info-card__title">Музыка и настроение</h3>
+          <p class="info-card__text">Хиты юности и любимые песни семьи, танцевальные паузы и общий финал. Согласую плейлист с вашим DJ или подскажу, что понадобится площадке.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory-warm">
+    <div class="container intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Что обсудим на брифе</p>
+        <h2 class="intro-title">Чтобы вечер стал <span class="serif">по-настоящему вашим.</span></h2>
+      </div>
+      <div class="intro-copy" data-reveal style="--delay: .06s">
+        <p>Юбилей — личная история. Поэтому я не ограничиваюсь вопросом «сколько гостей». Важно понять характер героя вечера, отношения в семье и то, что для вас действительно значимо.</p>
+        <ul class="check-grid">
+          <li>Любит ли юбиляр внимание или предпочитает камерность</li>
+          <li>Кто выступает с поздравлениями и в каком порядке</li>
+          <li>Есть ли темы и шутки, которых стоит избегать</li>
+          <li>Какие семейные традиции важно сохранить</li>
+          <li>Будут ли дети и чем их увлечь</li>
+          <li>Какой музыкальный финал хочется оставить в памяти</li>
+        </ul>
+        <div style="margin-top: 26px;">
+          <a class="link-arrow" href="/blog/idei-dlya-yubileya/">Идеи для юбилея 50–70 лет</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Отзыв с юбилея</p>
+          <h2 class="section-head__title">Четыре часа,<br /><span class="serif">которые пролетели незаметно.</span></h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--delay: .06s">
+          <a class="link-arrow" href="/reviews/">Все отзывы</a>
+        </div>
+      </div>
+      <div data-reveal>
+        <ReviewsSlider items={anniversaryReviews} />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={anniversaryFaq} eyebrow="О юбилеях" title="Тёплые вопросы <span class='serif'>о добром празднике.</span>" lead="Возраст гостей, формат, конкурсы, подготовка. Расскажите о вашем юбиляре — подберём подходящий тон." />
+
+  <BookingSection defaultEvent="Юбилей" pageLabel="Юбилей" lead="Расскажите, чей юбилей вы готовите, сколько будет гостей и какая дата намечена. Я предложу формат и проверю свободный день." />
+</BaseLayout>

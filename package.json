@@ -1,0 +1,27 @@
+{
+    "version": "1.0.0",
+    "name": "nikitaumnikov-site",
+    "packageManager": "pnpm@11.28.5",
+    "scripts": {
+        "preview": "astro preview",
+        "build": "astro build",
+        "dev": "astro dev",
+        "check": "astro check",
+        "qa:visual": "node scripts/qa-visual.mjs",
+        "qa:spots": "node scripts/qa-spots.mjs"
+    },
+    "devDependencies": {
+        "@astrojs/check": "latest",
+        "gh-pages": "^6.3.0",
+        "playwright-core": "latest",
+        "sharp": "latest",
+        "typescript": "^6.0.3"
+    },
+    "type": "module",
+    "dependencies": {
+        "@fontsource-variable/manrope": "latest",
+        "@fontsource-variable/oswald": "latest",
+        "astro": "latest"
+    },
+    "private": true
+}

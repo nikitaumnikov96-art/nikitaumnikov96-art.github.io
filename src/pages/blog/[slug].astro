@@ -1,0 +1,125 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import BookingSection from "../../components/BookingSection.astro";
+import { posts, type Post } from "../../data/posts";
+import { serviceByKey, site } from "../../data/site";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const service = serviceByKey[post.related];
+const relatedPosts = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+const canonicalUrl = `${site.url}/blog/${post.slug}/`;
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Блог", item: `${site.url}/blog/` },
+    { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
+  ],
+};
+const articleSchema = {
+  "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
+  headline: post.title,
+  description: post.description,
+  datePublished: post.date,
+  dateModified: post.updated,
+  inLanguage: "ru-RU",
+  mainEntityOfPage: canonicalUrl,
+  author: { "@id": `${site.url}/#person` },
+  publisher: { "@id": `${site.url}/#person` },
+  image: `${site.url}/og/blog.jpg`,
+  articleSection: post.category,
+};
+const metaTitle = post.seoTitle;
+const pageDescription = post.description;
+const monthNames = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const [updatedYear, updatedMonth, updatedDay] = post.updated.split("-").map(Number);
+const updatedLabel = `${updatedDay} ${monthNames[updatedMonth - 1]} ${updatedYear}`;
+---
+<BaseLayout
+  title={metaTitle}
+  description={pageDescription}
+  ogImage="/og/blog.jpg"
+  ogType="article"
+  article={{ publishedTime: post.date, modifiedTime: post.updated }}
+  schema={[articleSchema, breadcrumbsSchema]}
+>
+  <article>
+    <header class="article-head">
+      <div class="container" style="max-width: 990px;">
+        <Breadcrumbs items={[{ label: "Блог", href: "/blog/" }, { label: post.category }]} />
+        <p class="eyebrow" data-reveal>{post.category} · {post.readingTime} чтения</p>
+        <h1 class="article-title" data-reveal style="--delay: .05s">{post.h1}</h1>
+        <p class="article-lead" data-reveal style="--delay: .1s">{post.excerpt}</p>
+        <div class="article-meta" data-reveal style="--delay: .15s">
+          <span class="review-card__avatar" aria-hidden="true">Н</span>
+          <span>
+            <span class="review-card__author">Никита Умников</span>
+            <span class="review-card__event">Ведущий мероприятий · обновлено {updatedLabel}</span>
+          </span>
+        </div>
+      </div>
+    </header>
+    <div class="container">
+      <div class="article-hero" data-reveal>
+        <Picture
+          src={post.image}
+          alt={post.imageAlt}
+          formats={["webp"]}
+          widths={[640, 960, 1280, 1700]}
+          sizes="(max-width: 800px) 100vw, 1100px"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <div class="section" style="padding-top: clamp(42px, 5vw, 66px); padding-bottom: clamp(25px, 4vw, 48px);">
+      <div class="container">
+        <div class="prose article-prose" set:html={post.body} />
+      </div>
+    </div>
+    <div class="container">
+      <aside class="article-cta" data-reveal>
+        <div>
+          <p class="eyebrow">{service.navLabel}</p>
+          <h2 class="article-cta__title">{service.title}</h2>
+          <p>{service.description}</p>
+        </div>
+        <div class="article-cta__actions">
+          <a class="btn btn--gold" href={service.path}>Подробнее о формате</a>
+          <a class="btn btn--ghost-light" href="#booking">Проверить дату</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Ещё почитать</p>
+          <h2 class="section-head__title">Полезно <span class="serif">до брони.</span></h2>
+        </div>
+      </div>
+      <div class="blog-grid">
+        {relatedPosts.map((item, index) => <BlogCard post={item} delay={index * 0.05} />)}
+      </div>
+    </div>
+  </section>
+
+  <BookingSection defaultEvent="" pageLabel={`Блог · ${post.category}`} lead="Понравилась статья? Обсудим, как этот подход применить к вашему событию. Оставьте дату и пару слов о задаче." />
+</BaseLayout>

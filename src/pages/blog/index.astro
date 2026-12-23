@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import BookingSection from "../../components/BookingSection.astro";
+import { posts } from "../../data/posts";
+import { site } from "../../data/site";
+
+const breadcrumbsSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Блог", item: `${site.url}/blog/` },
+  ],
+};
+const blogSchema = {
+  "@type": "Blog",
+  "@id": `${site.url}/blog/#blog`,
+  name: "Блог ведущего Никиты Умникова",
+  description: "Практические советы о свадьбах, корпоративах, юбилеях и выпускных: как выбрать ведущего, рассчитать бюджет и собрать программу.",
+  url: `${site.url}/blog/`,
+  inLanguage: "ru-RU",
+  author: { "@id": `${site.url}/#person` },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url: `${site.url}/blog/${post.slug}/`,
+    datePublished: post.date,
+    dateModified: post.updated,
+    author: { "@id": `${site.url}/#person` },
+    image: `${site.url}/og/blog.jpg`,
+  })),
+};
+const title = "Блог ведущего — советы о свадьбах, корпоративах и юбилеях";
+const description =
+  "Блог Никиты Умникова: как выбрать ведущего, сколько стоит праздник, идеи для корпоратива и юбилея. Практичные советы без воды — от практикующего ведущего.";
+---
+<BaseLayout title={title} description={description} ogImage="/og/blog.jpg" schema={[blogSchema, breadcrumbsSchema]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: "Блог" }]} />
+      <div class="page-hero__copy" style="max-width: 900px;">
+        <p class="eyebrow" data-reveal>Блог · практические советы</p>
+        <h1 class="page-hero__title" style="max-width: 13ch; --delay: .05s;" data-reveal>
+          Полезное <span class="serif">до праздника.</span>
+        </h1>
+        <p class="page-hero__lead" data-reveal style="--delay: .1s">
+          Как выбрать ведущего, из чего складывается гонорар и какие форматы действительно работают. Пишу то, что помогает принять спокойное решение — без продающих страшилок.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="blog-grid">
+        {posts.map((post, index) => <BlogCard post={post} delay={index * 0.05} />)}
+      </div>
+    </div>
+  </section>
+
+  <BookingSection defaultEvent="" pageLabel="Блог" lead="Читать полезно, а обсуждать свой вечер — ещё полезнее. Расскажите о дате и поводе: я предложу формат и отвечу на вопросы." />
+</BaseLayout>
