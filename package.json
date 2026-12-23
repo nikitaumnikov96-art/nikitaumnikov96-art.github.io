@@ -12,7 +12,9 @@
     },
     "devDependencies": {
         "@astrojs/check": "latest",
+        "axe-core": "^4.14.1",
         "gh-pages": "^6.3.0",
+        "lighthouse": "^13.9.1",
         "playwright-core": "latest",
         "sharp": "latest",
         "typescript": "^6.0.3"

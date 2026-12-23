@@ -161,12 +161,11 @@ const description =
               href={service.path}
               data-reveal
               style={`--delay: ${index * 0.06}s`}
-              aria-label={`${service.title}: подробнее о формате`}
             >
               <span class="format-card__media">
                 <Picture
                   src={visual.image}
-                  alt=""
+                  alt={visual.alt}
                   formats={["webp"]}
                   widths={[520, 760, 1040, 1400]}
                   sizes="(max-width: 800px) 100vw, 55vw"
