@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const axeSource = await fs.readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const base = process.env.QA_BASE || "http://127.0.0.1:4321";
-const pages = (process.env.QA_PAGES || "/,/wedding/,/business/,/anniversary/,/graduation/,/about/,/prices/,/cases/,/reviews/,/contacts/,/blog/,/pdd/,/blog/kak-vybrat-vedushchego-na-svadbu/").split(",");
+const pages = (process.env.QA_PAGES || "/,/wedding/,/business/,/anniversary/,/graduation/,/conference/,/graduation/9-class/,/graduation/11-class/,/about/,/prices/,/cases/,/reviews/,/contacts/,/blog/,/pdd/,/blog/kak-vybrat-vedushchego-na-svadbu/,/blog/moderator-konferentsii/").split(",");
 
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--disable-gpu"] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "ru-RU", reducedMotion: "reduce" });
