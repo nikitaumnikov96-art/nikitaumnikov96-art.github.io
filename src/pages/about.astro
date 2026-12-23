@@ -7,6 +7,11 @@ import { principles, stats, site } from "../data/site";
 
 import heroImg from "../assets/images/about-field.jpg";
 import portraitImg from "../assets/images/about-portrait.jpg";
+import marsImg from "../assets/images/about-mars.jpg";
+import suitClassicImg from "../assets/images/suit-classic.jpg";
+import suitSmartImg from "../assets/images/suit-smart-casual.jpg";
+import suitLightImg from "../assets/images/suit-light.jpg";
+import suitBlackTieImg from "../assets/images/suit-black-tie.jpg";
 
 const breadcrumbsSchema = {
   "@type": "BreadcrumbList",
@@ -120,7 +125,7 @@ const description =
           <p class="section-lead">Четыре вещи, которые помогают мне понимать людей и держать энергию на длинной дистанции.</p>
         </div>
       </div>
-      <div class="bento">
+      <div class="bento about-bento">
         <article class="info-card info-card--half info-card--dark" data-reveal>
           <span class="info-card__num">01</span>
           <h3 class="info-card__title">Предприниматель</h3>
@@ -136,10 +141,24 @@ const description =
           <h3 class="info-card__title">Кофе</h3>
           <p class="info-card__text">Отсюда горящие глаза и заряд бодрости до финального трека. Без хорошего кофе не начинается ни один мой сценарий — проверено на сотнях мероприятий.</p>
         </article>
-        <article class="info-card info-card--half info-card--gold" data-reveal style="--delay: .05s">
-          <span class="info-card__num">04</span>
-          <h3 class="info-card__title">Марс</h3>
-          <p class="info-card__text">Мой йоркширский терьер. Иногда приходит на мероприятия в костюме и забирает всё внимание гостей. Гонорар Марса обсуждается отдельно — и всегда с ним лично.</p>
+        <article class="info-card info-card--half info-card--gold mars-card" data-reveal style="--delay: .05s">
+          <div class="mars-card__copy">
+            <span class="info-card__num">04</span>
+            <h3 class="info-card__title">Марс</h3>
+            <p class="info-card__text">Мой йоркширский терьер. Иногда приходит на мероприятия в костюме и забирает всё внимание гостей. Гонорар Марса обсуждается отдельно — и всегда с ним лично.</p>
+          </div>
+          <div class="mars-card__media">
+            <Picture
+              src={marsImg}
+              alt="Никита Умников держит своего йоркширского терьера Марса в клетчатом костюмчике"
+              formats={["webp"]}
+              widths={[240, 360, 520, 720]}
+              sizes="(max-width: 620px) 72vw, 220px"
+              quality={84}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </article>
       </div>
     </div>
@@ -176,26 +195,82 @@ const description =
           <p class="section-lead">Костюм — часть атмосферы. В классике, smart casual или black tie я выгляжу уместно и не перетягиваю внимание с главных героев вечера.</p>
         </div>
       </div>
-      <div class="bento">
-        <article class="info-card info-card--half" data-reveal>
-          <span class="info-card__num">01</span>
-          <h3 class="info-card__title">Классика</h3>
-          <p class="info-card__text">Юбилей компании, деловой приём, официальное награждение. Строгий костюм, спокойная уверенность и уважение к регламенту.</p>
+      <div class="looks-grid">
+        <article class="look-card" data-reveal>
+          <div class="look-card__media">
+            <Picture
+              src={suitClassicImg}
+              alt="Никита Умников в тёмно-бордовом классическом костюме с галстуком"
+              formats={["webp"]}
+              widths={[240, 360, 520, 760, 960]}
+              sizes="(max-width: 620px) 124px, (max-width: 1020px) 46vw, 24vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="look-card__body">
+            <span class="look-card__num">01</span>
+            <h3 class="look-card__title">Классика</h3>
+            <p class="look-card__text">Юбилей компании, деловой приём, официальное награждение. Строгий костюм, спокойная уверенность и уважение к регламенту.</p>
+          </div>
         </article>
-        <article class="info-card info-card--half info-card--sage" data-reveal style="--delay: .04s">
-          <span class="info-card__num">02</span>
-          <h3 class="info-card__title">Smart casual</h3>
-          <p class="info-card__text">Тимбилдинг, выезд на природу, неформальный корпоратив. Живее и легче, но по-прежнему аккуратно и уместно.</p>
+        <article class="look-card" data-reveal style="--delay: .04s">
+          <div class="look-card__media">
+            <Picture
+              src={suitSmartImg}
+              alt="Никита Умников в чёрном пиджаке и белой футболке — образ smart casual"
+              formats={["webp"]}
+              widths={[240, 360, 520, 760, 960]}
+              sizes="(max-width: 620px) 124px, (max-width: 1020px) 46vw, 24vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="look-card__body">
+            <span class="look-card__num">02</span>
+            <h3 class="look-card__title">Smart casual</h3>
+            <p class="look-card__text">Тимбилдинг, выезд на природу, неформальный корпоратив. Живее и легче, но по-прежнему аккуратно и уместно.</p>
+          </div>
         </article>
-        <article class="info-card info-card--half info-card--gold" data-reveal>
-          <span class="info-card__num">03</span>
-          <h3 class="info-card__title">Светлый образ</h3>
-          <p class="info-card__text">Летние праздники, свадьбы, светлые залы. Бежевый костюм, который поддерживает воздушную атмосферу события.</p>
+        <article class="look-card" data-reveal>
+          <div class="look-card__media">
+            <Picture
+              src={suitLightImg}
+              alt="Никита Умников в светлом бежевом костюме на летнем мероприятии"
+              formats={["webp"]}
+              widths={[240, 360, 520, 760, 960]}
+              sizes="(max-width: 620px) 124px, (max-width: 1020px) 46vw, 24vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="look-card__body">
+            <span class="look-card__num">03</span>
+            <h3 class="look-card__title">Светлый образ</h3>
+            <p class="look-card__text">Летние праздники, свадьбы, светлые залы. Бежевый костюм, который поддерживает воздушную атмосферу события.</p>
+          </div>
         </article>
-        <article class="info-card info-card--half info-card--dark" data-reveal style="--delay: .04s">
-          <span class="info-card__num">04</span>
-          <h3 class="info-card__title">Black tie</h3>
-          <p class="info-card__text">Гала-ужин, торжественное награждение, Новый год. Смокинг для событий, где важна особая элегантность.</p>
+        <article class="look-card" data-reveal style="--delay: .04s">
+          <div class="look-card__media">
+            <Picture
+              src={suitBlackTieImg}
+              alt="Никита Умников в чёрном смокинге с бабочкой — дресс-код black tie"
+              formats={["webp"]}
+              widths={[240, 360, 520, 760, 960]}
+              sizes="(max-width: 620px) 124px, (max-width: 1020px) 46vw, 24vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="look-card__body">
+            <span class="look-card__num">04</span>
+            <h3 class="look-card__title">Black tie</h3>
+            <p class="look-card__text">Гала-ужин, торжественное награждение, Новый год. Смокинг для событий, где важна особая элегантность.</p>
+          </div>
         </article>
       </div>
     </div>
