@@ -28,6 +28,15 @@ import galleryPortraitBw from "../assets/images/about-portrait-bw.jpg";
 import galleryForum from "../assets/images/forum-group.jpg";
 import gallerySpeaker from "../assets/images/speaker-suit.jpg";
 import galleryGraduation from "../assets/images/graduation-guests.jpg";
+import galleryWeddingCeremony from "../assets/images/wedding-ceremony.jpg";
+import galleryWeddingToast from "../assets/images/wedding-toast.jpg";
+import galleryCeremonyCouple from "../assets/images/ceremony-couple.jpg";
+import galleryOutdoorCrowd from "../assets/images/outdoor-crowd.jpg";
+import galleryGraduationSpeaking from "../assets/images/graduation-speaking.jpg";
+import galleryGraduationTalk from "../assets/images/graduation-talk.jpg";
+import galleryAboutField from "../assets/images/about-field.jpg";
+import galleryAboutPortrait from "../assets/images/about-portrait.jpg";
+import galleryCorporateSpeaker from "../assets/images/corporate-speaker.jpg";
 
 const formatVisuals = {
   wedding: { image: weddingImg, alt: "Гости и молодожёны на свадьбе Дарины и Кирилла, 2025", span: "format-card--7 format-card--tall", tag: "Для двоих и близких" },
@@ -37,15 +46,24 @@ const formatVisuals = {
 } as const;
 
 const galleryItems = [
-  { src: galleryWeddingCake, alt: "Молодожёны и ведущий у свадебного торта на банкете", span: "wide" as const },
-  { src: galleryStage, alt: "Никита Умников со сцены приветствует участников форума «Люди решают»", span: "tall" as const },
-  { src: galleryCorporateGroup, alt: "Гости и команда на корпоративном мероприятии в ресторане", span: "wide" as const },
-  { src: galleryWeddingCelebration, alt: "Молодожёны и гости на свадебной прогулке у воды", span: "tall" as const },
-  { src: galleryWeddingGroup, alt: "Гости на свадьбе Дарины и Кирилла, 2025", span: "wide" as const },
-  { src: galleryPortraitBw, alt: "Чёрно-белый портрет ведущего Никиты Умникова в костюме", span: "tall" as const },
-  { src: galleryForum, alt: "Участники городского проекта «Люди решают» делают общее фото", span: "normal" as const },
-  { src: gallerySpeaker, alt: "Никита Умников с микрофоном на форуме «Люди решают», 2026", span: "normal" as const },
-  { src: galleryGraduation, alt: "Гости на праздничном вечере с белым серпантином, 2026", span: "normal" as const },
+  { src: galleryWeddingCake, alt: "Молодожёны и ведущий у свадебного торта на банкете, 2025" },
+  { src: galleryStage, alt: "Никита Умников со сцены приветствует участников форума «Люди решают», 2026" },
+  { src: galleryGraduation, alt: "Гости на праздничном вечере с белым серпантином, 2026" },
+  { src: galleryAboutField, alt: "Никита Умников в чёрном пальто на загородной площадке, 2026" },
+  { src: galleryWeddingGroup, alt: "Гости на свадьбе Дарины и Кирилла, 2025" },
+  { src: gallerySpeaker, alt: "Никита Умников с микрофоном на форуме «Люди решают», 2026" },
+  { src: galleryWeddingCeremony, alt: "Никита Умников с молодожёнами Кириллом и Дариной в зеркальном отражении, 2025" },
+  { src: galleryCorporateGroup, alt: "Гости и команда на корпоративном мероприятии в ресторане, 2025" },
+  { src: galleryWeddingCelebration, alt: "Молодожёны и гости на свадебной прогулке у воды, 2025" },
+  { src: galleryGraduationSpeaking, alt: "Никита Умников ведёт праздничный вечер у цветочной арки, 2025" },
+  { src: galleryForum, alt: "Участники городского проекта «Люди решают» делают общее фото, 2026" },
+  { src: galleryWeddingToast, alt: "Никита Умников с гостями на свадебном банкете, 2025" },
+  { src: galleryPortraitBw, alt: "Чёрно-белый портрет ведущего Никиты Умникова в костюме, 2026" },
+  { src: galleryOutdoorCrowd, alt: "Гости на свадьбе Дарины и Кирилла с поднятыми руками, 2025" },
+  { src: galleryAboutPortrait, alt: "Никита Умников в бордовом костюме на деревянной террасе у озера, 2026" },
+  { src: galleryCeremonyCouple, alt: "Никита Умников с молодожёнами Артёмом и Полиной, 2025" },
+  { src: galleryGraduationTalk, alt: "Никита Умников с молодожёнами у праздничного торта, 2026" },
+  { src: galleryCorporateSpeaker, alt: "Никита Умников с микрофоном на деловой сцене, 2026" },
 ];
 
 const faqSchema = {

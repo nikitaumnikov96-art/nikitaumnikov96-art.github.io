@@ -18,28 +18,11 @@ const prepared = await Promise.all(
     full: (await getImage({ src: item.src, width: 1800, format: "webp", quality: 84 })).src,
   }))
 );
-const spanClass = (span?: string) => (span && span !== "normal" ? `gallery__item--${span}` : "");
-const sizesFor = (span?: string) => {
-  switch (span) {
-    case "wide":
-      return "(max-width: 800px) 100vw, 66vw";
-    case "square":
-      return "(max-width: 800px) 50vw, 42vw";
-    case "third":
-      return "(max-width: 800px) 50vw, 25vw";
-    case "six":
-      return "(max-width: 800px) 50vw, 50vw";
-    case "tall":
-    case "normal":
-    default:
-      return "(max-width: 800px) 50vw, 33vw";
-  }
-};
 ---
 <div class="gallery">
   {prepared.map((item, index) => (
     <button
-      class:list={["gallery__item", spanClass(item.span)]}
+      class="gallery__item"
       type="button"
       data-lightbox
       data-full={item.full}
@@ -53,7 +36,7 @@ const sizesFor = (span?: string) => {
         alt={item.alt}
         formats={["webp"]}
         widths={[360, 640, 960, 1400]}
-        sizes={sizesFor(item.span)}
+        sizes="(max-width: 800px) 50vw, 33vw"
         quality={82}
         loading="lazy"
         decoding="async"
