@@ -17,11 +17,11 @@ const staticPages: { path: string; priority: string; changefreq: string }[] = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site ?? new URL("https://nikitaumnikov.ru")).origin;
-  if (origin !== "https://nikitaumnikov.ru") {
+  const origin = (site ?? new URL("https://www.nikitaumnikov.ru")).origin;
+  if (origin !== "https://www.nikitaumnikov.ru") {
     return new Response("", { status: 404 });
   }
-  const lastmod = "2026-12-23";
+  const lastmod = "2026-12-28";
   const urls = [
     ...staticPages.map((page) => ({ loc: `${origin}${page.path}`, priority: page.priority, changefreq: page.changefreq, lastmod })),
     ...posts.map((post) => ({

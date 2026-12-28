@@ -3,8 +3,8 @@ export const site = {
   shortName: "Никита",
   role: "Ведущий мероприятий",
   legalName: "Умников Никита Евгеньевич",
-  domain: "nikitaumnikov.ru",
-  url: "https://nikitaumnikov.ru",
+  domain: "www.nikitaumnikov.ru",
+  url: "https://www.nikitaumnikov.ru",
   phone: "+7 (953) 333-09-72",
   phoneHref: "tel:+79533330972",
   telegram: "https://t.me/umnikovlife",
@@ -76,7 +76,7 @@ export const services: Service[] = [
     description:
       "Тёплый семейный вечер, где взрослые и дети вовлечены в происходящее, а главный герой действительно чувствует себя главным.",
     promise: "Никаких неловких сцен. Только внимание, гордость и искренние улыбки.",
-    imageAlt: "Никита Умников с праздничным тортом и воздушными шарами на юбилее",
+    imageAlt: "Гости на праздничном вечере в Pine River, 2025",
     number: "03",
     accent: "gold",
   },
@@ -91,7 +91,7 @@ export const services: Service[] = [
     description:
       "Современный, уважительный и по-настоящему живой формат для учеников, родителей и учителей. Без кринжа и принудительных конкурсов.",
     promise: "Дайте им повод вспоминать этот вечер спустя годы.",
-    imageAlt: "Никита Умников с микрофоном ведёт выпускной вечер в банкетном зале",
+    imageAlt: "Никита Умников ведёт праздничный вечер у цветочной арки, 2025",
     number: "04",
     accent: "sage",
   },

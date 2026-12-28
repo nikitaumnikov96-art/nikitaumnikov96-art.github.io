@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 
-const site = process.env.SITE_URL || "https://nikitaumnikov.ru";
+const site = process.env.SITE_URL || "https://www.nikitaumnikov.ru";
 
 export default defineConfig({
   site,

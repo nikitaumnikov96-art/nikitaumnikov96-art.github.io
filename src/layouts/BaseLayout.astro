@@ -26,10 +26,10 @@ const {
   noindex = false,
 } = Astro.props;
 
-const origin = (Astro.site ?? new URL("https://nikitaumnikov.ru")).origin;
+const origin = (Astro.site ?? new URL("https://www.nikitaumnikov.ru")).origin;
 const canonical = new URL(Astro.url.pathname || "/", origin).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, origin).href;
-const isProduction = origin === "https://nikitaumnikov.ru";
+const isProduction = origin === "https://www.nikitaumnikov.ru";
 const analyticsEnabled = import.meta.env.PROD && isProduction;
 const robots = noindex || !isProduction ? "noindex, nofollow" : "index, follow, max-image-preview:large";
 const extraSchemas = Array.isArray(schema) ? schema : [schema];

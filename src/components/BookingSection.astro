@@ -64,6 +64,15 @@ const currentYear = new Date().getFullYear();
         <input type="hidden" name="tildaspec-referer" value="" data-tilda-referer />
         <input type="hidden" name="tildaspec-cookie" value="" data-tilda-cookie />
         <input type="hidden" name="form-spec-comments" value="" />
+        <input type="hidden" name="UTM Source" value="" data-attribution="utm_source" />
+        <input type="hidden" name="UTM Medium" value="" data-attribution="utm_medium" />
+        <input type="hidden" name="UTM Campaign" value="" data-attribution="utm_campaign" />
+        <input type="hidden" name="UTM Content" value="" data-attribution="utm_content" />
+        <input type="hidden" name="UTM Term" value="" data-attribution="utm_term" />
+        <input type="hidden" name="Yclid" value="" data-attribution="yclid" />
+        <input type="hidden" name="Gclid" value="" data-attribution="gclid" />
+        <input type="hidden" name="Referrer" value="" data-attribution="referrer" />
+        <input type="hidden" name="Landing Page" value="" data-attribution="landing" />
         <input type="hidden" name="Date" value="" data-date-value />
         <input type="hidden" name="Комментарий" value="" data-comment-full />
         <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -194,6 +203,42 @@ const currentYear = new Date().getFullYear();
     let started = false;
     let sending = false;
     const track = (goal: string) => (window as unknown as { nuTrackGoal?: (g: string) => void }).nuTrackGoal?.(goal);
+    const attributionKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid", "gclid"] as const;
+    const attributionFields = Array.from(form.querySelectorAll<HTMLInputElement>("[data-attribution]"));
+    let attribution: Record<string, string> = {};
+    try {
+      attribution = JSON.parse(sessionStorage.getItem("nu_attribution") || "{}") as Record<string, string>;
+    } catch {
+      attribution = {};
+    }
+    const incoming = new URLSearchParams(window.location.search);
+    if (attributionKeys.some((key) => incoming.has(key))) {
+      const fresh: Record<string, string> = {};
+      attributionKeys.forEach((key) => {
+        const value = incoming.get(key)?.trim();
+        if (value) fresh[key] = value;
+      });
+      fresh.referrer = document.referrer || attribution.referrer || "";
+      fresh.landing = window.location.href;
+      attribution = fresh;
+    } else if (!attribution.landing) {
+      attribution.landing = window.location.href;
+      attribution.referrer = document.referrer || "";
+    }
+    try {
+      sessionStorage.setItem("nu_attribution", JSON.stringify(attribution));
+    } catch {
+      // Private mode / storage disabled: current-page URL is still available below.
+    }
+    const syncAttribution = () => {
+      attributionFields.forEach((field) => {
+        const key = field.dataset.attribution;
+        if (!key) return;
+        const value = incoming.get(key) || attribution[key] || "";
+        field.value = value.trim().slice(0, 500);
+      });
+    };
+    syncAttribution();
 
     const today = new Date();
     const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -397,6 +442,7 @@ const currentYear = new Date().getFullYear();
       if (commentFull) commentFull.value = extra;
 
       const body = new URLSearchParams();
+      syncAttribution();
       new FormData(form).forEach((value, key) => {
         if (typeof value === "string") body.append(key, value);
       });
